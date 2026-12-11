@@ -1,0 +1,17 @@
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+.env.*
+!.env.example
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+.next/
+
+# İşletim sistemi ve IDE dosyaları
+.DS_Store
+Thumbs.db

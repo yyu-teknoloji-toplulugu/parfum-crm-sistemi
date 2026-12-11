@@ -1,0 +1,17 @@
+# Proje Geliştirme ve Güvenlik Standartları
+
+## 1. Mimari ve Kod Standartları
+- Tüm klasör ve dosya isimleri küçük harf ve tireli (`kebab-case`) veya proje framework standardına uygun olmalıdır.
+- Veritabanı tablo ve sütun isimlerinde `snake_case`, JavaScript/TypeScript değişkenlerinde `camelCase`, Python tarafında `snake_case` kullanılmalıdır.
+- Her fonksiyon tek bir sorumluluğa sahip olmalı, tekrar eden kod blokları ortak `utils/` veya `services/` katmanına taşınmalıdır.
+
+## 2. Zorunlu Güvenlik Kuralları (Siber Güvenlik & QA)
+- HİÇBİR API anahtarı, veritabanı şifresi, JWT secret veya token doğrudan kod içine (hardcoded) yazılamaz. Tümü `.env` dosyasından okunmalıdır.
+- Kullanıcıdan gelen tüm form ve API verileri sunucu tarafında (backend) doğrulanmadan (validation) işleme alınamaz.
+- Veritabanı sorgularında ham SQL birleştirme (string concatenation) yasaktır; parametreli sorgular veya ORM kullanılmalıdır.
+- Hata mesajlarında sunucu iç detayları (stack trace, veritabanı tablo adları) son kullanıcıya döndürülmemelidir.
+
+## 3. Git ve Pull Request Akışı
+- Doğrudan `main` branch'ine commit atılamaz.
+- Her görev için `feat/<gorev-adi>` veya `fix/<hata-adi>` formatında yeni branch açılmalıdır.
+- PR açıklamasına mutlaka ilgili Issue numarası (`Closes #<issue_no>`) eklenmelidir.
