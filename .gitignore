@@ -3,11 +3,20 @@
 .env.*
 !.env.example
 
+# Veritabanı ve yedek dosyaları (KVKK / Güvenlik)
+*.sqlite
+*.sqlite3
+*.db
+*.sql.bak
+*.bak
+*.dump
+
 # Bağımlılıklar ve derleme çıktıları
 node_modules/
 __pycache__/
 *.pyc
 .venv/
+venv/
 dist/
 build/
 .next/

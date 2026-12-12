@@ -1,17 +1,29 @@
-# Proje Geliştirme ve Güvenlik Standartları
+# Parfüm CRM Sistemi — Geliştirme, KVKK ve Güvenlik Standartları
 
-## 1. Mimari ve Kod Standartları
-- Tüm klasör ve dosya isimleri küçük harf ve tireli (`kebab-case`) veya proje framework standardına uygun olmalıdır.
+## 1. KVKK ve Gerçek Müşteri Verisi Güvenliği
+- Sistem gerçek kişilere ait ad-soyad, telefon numarası ve alışveriş geçmişi işlediği için KVKK (6698 sayılı Kanun) ve veri minimizasyonu ilkeleri zorunludur.
+- Müşteri telefon numarası ve kişisel verileri uygulama loglarına, hata mesajlarına veya izleme çıktılarına açık metin (plaintext) olarak yazılamaz.
+- Listeleme, arama ve dışa aktarım uç noktalarında yalnızca iş süreci için gerekli alanlar döndürülmeli; gereksiz hassas sistem veya müşteri verileri paylaşılmamalıdır.
+- Veritabanı yedekleri (`*.sqlite`, `*.sql.bak`, `*.dump`) kesinlikle repoya eklenemez ve şifreli/yetkili ortamlarda saklanmalıdır.
+
+## 2. Kimlik Doğrulama, RBAC Yetkilendirme ve IDOR Koruması
+- Personel girişi (Authentication) doğrulanmadan hiçbir müşteri, ürün veya sipariş uç noktasına erişilemez.
+- Tüm API uç noktalarında Rol Bazlı Erişim Kontrolü (**RBAC**: ör. Dükkan Sahibi / Yönetici ve Kasa-Satış Personeli) uygulanmalıdır.
+- Her kaynak erişiminde ve güncellemesinde kullanıcının yetkisi sunucu tarafında kontrol edilmeli; IDOR (Insecure Direct Object Reference) zafiyetine izin verilmemelidir.
+
+## 3. SQL Injection Koruması, Veri Doğrulama ve Gizli Anahtarlar
+- Veritabanı sorgularında ham SQL birleştirme (string concatenation / f-string / template literal) kesinlikle yasaktır; yalnızca parametreli sorgular (prepared statements) veya güvenli ORM yapıları kullanılmalıdır.
+- Kullanıcıdan gelen tüm form, query string ve API verileri sunucu tarafında (backend) sıkı şema doğrulamasından (validation) geçirilmeden işleme alınamaz.
+- HİÇBİR veritabanı bağlantı adresi, API anahtarı, şifre, JWT secret veya token doğrudan kod içine (hardcoded) yazılamaz; tümü `.env` dosyasından okunmalıdır.
+- Sunucu hata detayları (stack trace, SQL sorgu metinleri, tablo adları) son kullanıcıya döndürülmemelidir.
+
+## 4. Mimari ve Kod Standartları
+- Tüm klasör ve dosya isimleri küçük harf ve tireli (`kebab-case`) veya kullanılan framework standardına uygun olmalıdır.
 - Veritabanı tablo ve sütun isimlerinde `snake_case`, JavaScript/TypeScript değişkenlerinde `camelCase`, Python tarafında `snake_case` kullanılmalıdır.
-- Her fonksiyon tek bir sorumluluğa sahip olmalı, tekrar eden kod blokları ortak `utils/` veya `services/` katmanına taşınmalıdır.
+- Her fonksiyon tek bir sorumluluğa (Single Responsibility) sahip olmalı; tekrar eden iş mantığı ortak `utils/` veya `services/` katmanına taşınmalıdır.
 
-## 2. Zorunlu Güvenlik Kuralları (Siber Güvenlik & QA)
-- HİÇBİR API anahtarı, veritabanı şifresi, JWT secret veya token doğrudan kod içine (hardcoded) yazılamaz. Tümü `.env` dosyasından okunmalıdır.
-- Kullanıcıdan gelen tüm form ve API verileri sunucu tarafında (backend) doğrulanmadan (validation) işleme alınamaz.
-- Veritabanı sorgularında ham SQL birleştirme (string concatenation) yasaktır; parametreli sorgular veya ORM kullanılmalıdır.
-- Hata mesajlarında sunucu iç detayları (stack trace, veritabanı tablo adları) son kullanıcıya döndürülmemelidir.
-
-## 3. Git ve Pull Request Akışı
-- Doğrudan `main` branch'ine commit atılamaz.
+## 5. Git ve Pull Request Akışı
+- `main` branch'ine doğrudan push yapılması yasaktır (yalnızca ilk kurulum ve onaylı PR birleştirmeleri hariç).
 - Her görev için `feat/<gorev-adi>` veya `fix/<hata-adi>` formatında yeni branch açılmalıdır.
-- PR açıklamasına mutlaka ilgili Issue numarası (`Closes #<issue_no>`) eklenmelidir.
+- PR açıldığında açıklama kısmına mutlaka ilgili Issue numarası (`Closes #<issue_no>`) eklenmelidir.
+- Her PR otomatik olarak CODEOWNER (`@barissomeroglu10`) onayına tabidir; güvenlik ve QA onayından geçmeden `main` branch'ine birleştirilemez.
