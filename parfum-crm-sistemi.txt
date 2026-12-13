@@ -1,70 +1,73 @@
-PROJE ADI: Parfüm Dükkanı Müşteri Yönetimi (CRM) ve Geçmiş Sipariş Sorgulama Sistemi
-REPOSITORY: github.com/yyu-teknoloji-toplulugu/parfum-crm-sistemi (Private)
+PROJE ADI: D&P Perfumum — Müşteri Yönetimi (CRM) ve Geçmiş Sipariş Sorgulama Sistemi
+REPOSITORY: github.com/yyu-teknoloji-toplulugu/parfum-crm-sistemi
 ORGANIZASYON: Van Yüzüncü Yıl Üniversitesi (YYÜ) Teknoloji Topluluğu
 
 ====================================================================
 1. PROJE TANIMI VE AMACI
 ====================================================================
-Bu proje, Van şehir merkezinde faaliyet gösteren bir parfüm dükkanının günlük operasyonlarında kullanılmak üzere geliştirilen gerçek dünya odaklı bir Müşteri İlişkileri Yönetimi (CRM) ve Geçmiş Sipariş Sorgulama sistemidir.
+Bu proje, Van şehir merkezinde halihazırda aktif şekilde reel müşterilere hizmet veren **D&P Perfumum** dükkanının günlük operasyonlarında kullanılmak üzere geliştirilen gerçek dünya odaklı bir Müşteri İlişkileri Yönetimi (CRM) ve Geçmiş Sipariş Sorgulama sistemidir.
 
 İş Problemi ve Çözüm Hedefi:
-Dükkana gelen veya telefonla/mesajla sipariş veren müşterilerin geçmişte hangi parfümleri, hangi koku notalarını, hangi mililitre (ml) seçenekleriyle ve ne zaman satın aldıklarını saniyeler içinde sorgulamak; müşteri sadakatini ve doğru ürün önerisini veri tabanlı hale getirmektir.
+Dükkana gelen veya telefonla/mesajla sipariş veren müşterilerin geçmişte hangi parfümleri (D&P ürün kodları), hangi koku notalarını, hangi mililitre (ml) seçenekleriyle ve ne zaman satın aldıklarını saniyeler içinde sorgulamak; müşteri sadakatini ve doğru ürün önerisini veri tabanlı hale getirmektir. Sistem için gerekli tüm gerçek iş kuralları, koku sınıflandırmaları ve dükkan ihtiyaçları Ürün Sahibi Diyar Türlü'den alınacaktır.
 
 Hedef Kitle:
-- Dükkan sahibi ve kasa/satış personeli
+- Dükkan sahibi (Diyar Türlü) ve kasa/satış personeli
 
 Temel Modüller ve Beklenen Özellikler:
-- Personel Girişi ve Rol Bazlı Yetkilendirme: Yalnızca yetkili dükkan sahibi ve personelin erişebileceği güvenli giriş ekranı.
+- Personel Girişi ve Rol Bazlı Yetkilendirme (RBAC): Yalnızca yetkili dükkan sahibi ve personelin erişebileceği güvenli giriş ekranı.
 - Müşteri Yönetimi (CRM): Müşteri adı, telefon numarası, koku tercihleri ve özel notların kayıt altına alınması ve güncellenmesi.
-- Ürün ve Koku Kataloğu: Parfüm kodları/adları, koku aileleri (odunsu, çiçeksi, oryantal, ferah vb.), ml seçenekleri ve stok/fiyat bilgileri.
+- Ürün ve Koku Kataloğu: D&P parfüm kodları/adları, koku aileleri (odunsu, çiçeksi, oryantal, ferah vb.), üst/orta/baz notalar, ml seçenekleri ve stok/fiyat bilgileri.
 - Hızlı Sipariş Kayıt Ekranı: Kasada veya satış anında müşteriye ait yeni siparişin hızlıca sisteme işlenmesi.
 - Gelişmiş Geçmiş Sipariş Sorgulama Motoru:
   * Müşteri adı veya telefon numarasıyla müşterinin tüm geçmiş sipariş zaman çizelgesini (timeline) anında getirme.
-  * Belirli bir parfümü veya koku notasını daha önce satın almış tüm müşterileri listeleme.
+  * Belirli bir parfüm kodunu veya koku notasını daha önce satın almış tüm müşterileri listeleme.
   * Tarih aralığına veya alışveriş sıklığına göre filtreleme yapma.
 
 ====================================================================
-2. TEKNOLOJİ YIĞINI KARAR SÜRECİ
+2. ONAYLANAN TEKNOLOJİ YIĞINI (PRODUCTION-GRADE STACK)
 ====================================================================
-Bu projede kullanılacak kesin teknoloji yığını (Web arayüz teknolojisi, Backend API framework'ü ve ilişkisel veritabanı motoru) henüz sabitlenmemiştir. Teknoloji seçimine proje lideri ve geliştirme ekibi olarak seninle (Google Antigravity IDE) birlikte karar vereceğiz.
+Proje için sektör standartlarının üzerinde, uçtan uca tip güvenli (end-to-end type-safe), yüksek sorgu performanslı ve KVKK uyumlu aşağıdaki teknoloji yığını belirlenmiştir:
 
-Antigravity'den Beklenen Yaklaşım:
-- İlişkisel veri sorgularında (müşteri-sipariş-koku ilişkileri) yüksek hız sunan, masaüstü ve tablet tarayıcılarında kasada hızlı kullanıma uygun, kurulumu ve bakımı kolay en sağlam teknoloji yığınını gerekçeleriyle öner.
-- Gerçek müşteri verileri işleneceği için veri bütünlüğü, yedekleme ve güvenlik açısından en güvenilir mimari seçenekleri ön planda tut.
+- Monorepo & Paket Yönetimi: pnpm Workspaces + Turborepo (`apps/web`, `apps/api`, `packages/shared`)
+- Frontend (Web Yönetim & Kasa Paneli): Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui + TanStack Table & TanStack Query + React Hook Form + Zod
+- Backend & API: NestJS (TypeScript, Fastify Adapter) + Prisma ORM + Zod/DTO Validation + Swagger (OpenAPI) + Helmet + Rate Limiting (`@nestjs/throttler`)
+- Kimlik Doğrulama & Güvenlik: Argon2id parola hashleme + Kısa ömürlü JWT Access Token & HttpOnly Refresh Token + Rol Bazlı Yetkilendirme (RBAC: OWNER / STAFF) + IDOR Koruması
+- Veritabanı: PostgreSQL 17 (`pg_trgm` ve `unaccent` eklentileri ile kısmi telefon, Türkçe karakter duyarsız isim ve D&P parfüm kodu aramalarında milisaniye düzeyinde performans)
+- DevOps & CI/CD: Docker & Docker Compose + GitHub Actions (Lint, Typecheck, Prisma Validate, Build, Secret Taraması) + Otomatik Şifreli `pg_dump` Veritabanı Yedekleme
 
 ====================================================================
 3. PROJE EKİBİ VE GÖREV DAĞILIMI
 ====================================================================
 Bu projede yer alan ekip üyeleri ve kesin görev sınırları aşağıdaki gibidir:
 
-- Barış Someroğlu (Proje Lideri & Siber Güvenlik / QA Tek Yetkilisi):
+- Barış Someroğlu (@barissomeroglu10 — Proje Lideri & Siber Güvenlik / QA Tek Yetkilisi):
   Topluluk Başkanı ve Yazılım Geliştirme Komitesi Lideridir. Projenin genel koordinasyonundan, mimari onaylardan, GitHub görev yönetiminden ve tüm Pull Request (PR) onaylarından sorumludur. Siber Güvenlik ve Yazılım Testi (QA) alanındaki tek yetkilidir; gerçek müşteri verilerinin KVKK kapsamında korunmasını, yetkilendirme (RBAC/IDOR) güvenliğini, SQL Injection önlemlerini ve uçtan uca testleri denetler.
 
 - Diyar Türlü (Ürün Sahibi / Product Owner & Veri/İş Analisti):
-  Parfüm dükkanının sahibi olan bölüm arkadaşımızdır. Projenin gerçek iş kurallarını belirler; dükkanda müşterilerin nasıl kategorize edildiğini, koku notalarının nasıl sınıflandırıldığını ve satış anında en çok hangi sorgulara ihtiyaç duyulduğunu tanımlayarak Veritabanı ve Backend ekibini yönlendirir.
+  D&P Perfumum dükkanının sahibi olan ekip arkadaşımızdır. Projenin gerçek iş kurallarını belirler; dükkanda müşterilerin nasıl kategorize edildiğini, koku notalarının ve parfüm kodlarının nasıl sınıflandırıldığını ve satış anında en çok hangi sorgulara ihtiyaç duyulduğunu tanımlayarak Veritabanı ve Backend ekibini yönlendirir.
 
-- Pulat Alemdar (Veritabanı Mimarı):
-  Diyar Türlü'nün belirlediği iş ihtiyaçlarına göre müşteriler, parfümler/koku notaları ve sipariş kalemleri arasındaki ilişkisel veritabanı şemasını tasarlar; binlerce kayıt arasında milisaniyeler içinde arama yapılabilmesi için doğru indeksleme (indexing) ve sorgu optimizasyonu stratejilerini kurar.
+- Serhat Pulat (@srhatplt0 — Veritabanı Mimarı):
+  Diyar Türlü'nün belirlediği iş ihtiyaçlarına göre müşteriler, parfümler/koku notaları ve sipariş kalemleri arasındaki ilişkisel veritabanı şemasını tasarlar; binlerce kayıt arasında milisaniyeler içinde arama yapılabilmesi için doğru indeksleme (`pg_trgm`, GIN, composite index) ve sorgu optimizasyonu stratejilerini kurar.
 
-- Veysel Avcı (Backend & API Geliştiricisi):
-  Personel kimlik doğrulama ve yetkilendirme sistemini, müşteri ve sipariş oluşturma/güncelleme (CRUD) servislerini ve çoklu filtreleme destekli gelişmiş geçmiş sipariş sorgulama API uç noktalarını geliştirir.
+- Veysel Avcı (@avciveysell — Backend & API Geliştiricisi):
+  Personel kimlik doğrulama ve yetkilendirme sistemini (Argon2id + JWT + RBAC), müşteri ve sipariş oluşturma/güncelleme (CRUD) servislerini ve çoklu filtreleme destekli gelişmiş geçmiş sipariş sorgulama API uç noktalarını geliştirir.
 
-- Rabia Taşdemir (Frontend Geliştiricisi - Web Panel):
+- Rabia Taşdemir (@efsaannn — Frontend Geliştiricisi - Web Panel):
   Dükkan kasasında ve yönetim bilgisayarında hızlı kullanıma uygun giriş ekranını, gelişmiş filtrelemeli müşteri/sipariş sorgulama tablolarını ve yeni sipariş kayıt arayüzlerini kodlar.
 
-- Zeynep Gülsoy (UI / UX Tasarımcısı):
+- Zeynep Gülsoy (@gulsoyzeynep13-wq — UI / UX Tasarımcısı):
   Dükkan personelinin satış anında gözünü yormadan en hızlı şekilde arama ve kayıt yapabileceği sade, yüksek okunabilirlikli yönetim paneli wireframe ve arayüz tasarımlarını hazırlar.
 
-- Bulut Sarıtaş (DevOps, Sunucu & Deployment Sorumlusu):
-  Private repository için CI/CD süreçlerini, Docker konteyner yapısını, veritabanının düzenli otomatik yedekleme (backup) mekanizmasını ve canlı ortam dağıtımını yönetir.
+- Bulut Sarıtaş (@bulutsrttt — DevOps, Sunucu & Deployment Sorumlusu):
+  Repository için CI/CD süreçlerini, Docker konteyner yapısını, veritabanının düzenli otomatik yedekleme (backup) mekanizmasını ve canlı ortam dağıtımını yönetir.
 
 ====================================================================
 4. ÇALIŞMA STİLİ VE OPERASYONEL SÜREÇLER
 ====================================================================
 - Geliştirme Ortamı: Tüm ekip geliştirme süreçlerini Google Antigravity IDE üzerinden yürütür.
-- Merkezi Yönetim: Tüm görevler GitHub Organization (yyu-teknoloji-toplulugu) altındaki merkezi GitHub Projects Kanban panosundan takip edilir.
-- Pano Akışı: Backlog -> Todo -> In Progress -> In Review (PR) -> Done.
-- İş Analizi ve Sözleşme Öncelikli Geliştirme: Önce Diyar Türlü ve Pulat Alemdar veri modelini ve gerçek sorgu senaryolarını netleştirir; ardından Veysel Avcı API uç noktalarını ve örnek JSON çıktılarını dokümante eder. Rabia Taşdemir bu sözleşmeye göre arayüzü geliştirir.
+- Merkezi Yönetim: Tüm görevler GitHub Organization (yyu-teknoloji-toplulugu) altındaki merkezi GitHub Projects Master Board panosundan takip edilir.
+- Pano Akışı: Backlog -> Todo -> Üzerinde çalışılanlar -> In Review (PR) -> Done.
+- İş Analizi ve Sözleşme Öncelikli Geliştirme: Önce Diyar Türlü ve Serhat Pulat veri modelini ve gerçek sorgu senaryolarını netleştirir; ardından Veysel Avcı API uç noktalarını ve OpenAPI/Swagger çıktılarını dokümante eder. Rabia Taşdemir bu sözleşmeye göre arayüzü geliştirir.
 - Git ve Branch Kuralları:
   1. 'main' branch'ine doğrudan push yapılması kesinlikle yasaktır.
   2. Her geliştirici kendi görevi için 'feat/ozellik-adi' veya 'fix/hata-adi' formatında yeni branch açar.
@@ -74,8 +77,8 @@ Bu projede yer alan ekip üyeleri ve kesin görev sınırları aşağıdaki gibi
 ====================================================================
 5. ZORUNLU GÜVENLİK VE KOD KALİTESİ STANDARTLARI
 ====================================================================
-- Bu proje gerçek kişilere ait isim, telefon numarası ve alışveriş geçmişi verilerini işleyeceği için güvenlik en yüksek önceliktir.
+- Bu proje D&P Perfumum'un gerçek müşterilerine ait isim, telefon numarası ve alışveriş geçmişi verilerini işleyeceği için KVKK ve veri güvenliği en yüksek önceliktir.
 - Hiçbir veritabanı bağlantı adresi, şifre veya JWT secret kodu repository içine düz metin olarak yüklenemez; tümü .env dosyasında tutulur.
-- Tüm API uç noktaları kimlik doğrulama (Authentication) ve yetki kontrolü (Authorization) arkasında olmalı; yetkisiz hiçbir istek müşteri verilerine erişememelidir.
-- Arama ve filtreleme sorgularında SQL Injection zafiyetini tamamen önlemek için yalnızca parametreli sorgular veya güvenli ORM yapıları kullanılmalıdır.
-- Müşteri verilerinin dışa aktarımı veya listelenmesi sırasında gereksiz hassas sistem verileri döndürülmemeli, sunucu hata detayları (stack trace) kullanıcıya gösterilmemelidir.
+- Tüm API uç noktaları kimlik doğrulama (Authentication) ve yetki kontrolü (Authorization - RBAC/IDOR) arkasında olmalı; yetkisiz hiçbir istek müşteri verilerine erişememelidir.
+- Arama ve filtreleme sorgularında SQL Injection zafiyetini tamamen önlemek için yalnızca parametreli sorgular veya güvenli ORM (Prisma) yapıları kullanılmalıdır.
+- Müşteri verilerinin dışa aktarımı veya listelenmesi sırasında gereksiz hassas sistem verileri döndürülmemeli, telefon/PII loglara yazılmamalı, sunucu hata detayları (stack trace) kullanıcıya gösterilmemelidir.

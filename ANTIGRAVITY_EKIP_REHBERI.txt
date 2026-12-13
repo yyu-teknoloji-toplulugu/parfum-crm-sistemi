@@ -1,0 +1,165 @@
+================================================================================
+VAN YYÜ TEKNOLOJİ TOPLULUĞU - YAZILIM GELİŞTİRME KOMİTESİ
+D&P PERFUMUM CRM PROJESİ: GOOGLE ANTIGRAVITY & TAKIM ÇALIŞMA REHBERİ
+(1. Sınıf ve Yeni Katılan Ekip Arkadaşları İçin Adım Adım Başlangıç Kılavuzu)
+================================================================================
+
+Hoş geldin! Bu rehber, sıfırdan Google Antigravity IDE'yi kurup Google AI Pro
+hesabını bağlaman, projeyi bilgisayarına indirmen ve ekibimizle birlikte hatasız
+kod geliştirip GitHub'a göndermen için hazırlanmıştır. Adımları sırayla takip et!
+
+--------------------------------------------------------------------------------
+1. GEREKLİ PROGRAMLARIN KURULUMU
+--------------------------------------------------------------------------------
+Başlamadan önce bilgisayarında şu 4 temel aracın kurulu olması gerekir:
+
+A) Google Antigravity (Ana Geliştirme Ortamımız)
+   1. Tarayıcıdan resmi adrese git: https://antigravity.google
+   2. İşletim sistemine uygun kurulum dosyasını indir:
+      - Windows: İndirilen `.exe` dosyasını çalıştır ve kurulumu tamamla.
+      - macOS: İndirilen `.dmg` dosyasını aç ve Antigravity simgesini
+        `Applications` (Uygulamalar) klasörüne sürükle.
+      - Linux: `.tar.gz` arşivini çıkar ve `./Antigravity` ile başlat.
+
+B) Git (Kod Versiyon Kontrolü)
+   - Windows: https://git-scm.com/download/win adresinden indirip kur (Next diyerek).
+   - macOS: Terminale `git --version` yaz; kurulu değilse çıkan pencereden yükle.
+   - Kurulum sonrası terminale adın ve GitHub e-postanla tek seferlik şunu gir:
+       git config --global user.name "Adın Soyadın"
+       git config --global user.email "github_mail_adresin@gmail.com"
+
+C) Node.js (v22 LTS) ve pnpm
+   - https://nodejs.org adresinden **LTS** sürümünü indirip kur.
+   - Kurulumdan sonra terminalde pnpm'i aktif et:
+       corepack enable
+       pnpm --version
+
+D) Docker Desktop (Veritabanını tek komutla çalıştırmak için)
+   - https://www.docker.com/products/docker-desktop/ adresinden indirip kur.
+   - Backend/Database üzerinde çalışmayacak olsan bile projeyi tam test etmek
+     için kurulu olması çok faydalıdır.
+
+--------------------------------------------------------------------------------
+2. GOOGLE AI PRO HESABINI ANTIGRAVITY'E BAĞLAMA (ÇOK ÖNEMLİ!)
+--------------------------------------------------------------------------------
+Google AI Pro avantajlarını (yüksek kullanım kotası ve gelişmiş Gemini modelleri)
+kullanabilmek için hesabını doğru bağlamalısın:
+
+1. Google Antigravity uygulamasını aç.
+2. Giriş ekranında **"Continue with Google"** (Google ile Devam Et) butonuna tıkla.
+3. Tarayıcıda açılan pencerede **Google AI Pro tanımlı olan KİŞİSEL Google
+   hesabını (`@gmail.com`)** seç!
+   > DİKKAT: Üniversite/kurumsal (Workspace) hesaplarda Google AI Pro kotası
+   > otomatik tanımlanmaz. Mutlaka AI Pro aktif olan kişisel `@gmail.com`
+   > hesabınla giriş yap.
+4. Girişi onayladıktan sonra tarayıcının sorduğu **"Open Antigravity"** (Uygulamayı
+   Aç) uyarısını onayla.
+5. Uygulama içinde ilk profil/düzen seçiminde **Software Engineering**
+   (Yazılım Geliştirme) düzenini seçebilirsin.
+6. Kontrol Et: Sol/ayarlar menüsünden **Settings > Models & Usage** kısmına gir.
+   Planının ve model kotalarının aktif göründüğünü doğrula.
+
+--------------------------------------------------------------------------------
+3. GOOGLE ANTIGRAVITY NASIL KULLANILIR? (TEMEL KISAYOLLAR VE MODLAR)
+--------------------------------------------------------------------------------
+Antigravity'yi bir "yapay zekâ eş-programcısı" (pair programmer) gibi kullanacağız:
+
+1. Sidebar Chat & Agent Modu (Ana Çalışma Alanı):
+   - Sağdaki/yandaki sohbet panelinden yapacağın işi açıkça yaz.
+   - Örnek: "Issue #19 kapsamında apps/web içinde giriş ekranını oluştur.
+     Lütfen @.antigravityrules ve @docs/architecture-and-stack.md kurallarına uy."
+   - Agent dosyaları okuyabilir, kod yazabilir ve terminal komutu önerebilir.
+   - Terminal komutu çalıştırmak için senden onay istediğinde komutu oku,
+     mantıklıysa "Approve / Run" de.
+
+2. "@" Etiketi ile Dosya Gösterme:
+   - Sohbete `@` yazdığında çıkan listeden dosya seçebilirsin.
+   - Her yeni göreve başlarken mutlaka `@.antigravityrules` dosyasını bağlama
+     ekle ki yapay zekâ güvenlik ve isimlendirme kurallarımızı unutmasın!
+
+3. Satır İçi Komut (Inline Command) — `Ctrl + I` (macOS: `Cmd + I`):
+   - Anlamadığın bir kod bloğunu mouse ile seçip `Ctrl + I` (Mac: `Cmd + I`)
+     tuşlarına bas.
+   - "Bu kodu bilgisayar mühendisliği 1. sınıf öğrencisine anlatır gibi
+     satır satır Türkçe açıkla" yaz. Öğrenmenin en hızlı yolu budur!
+
+4. Tab ile Otomatik Tamamlama:
+   - Kod yazarken gri renkte önerilen kodları `Tab` tuşuna basarak kabul
+     edebilir, `Esc` ile iptal edebilirsin.
+
+5. Planning Mode (Planlama Modu):
+   - Büyük bir ekran veya API yazmadan önce Agent'a "Önce adım adım plan çıkar,
+     onayımdan sonra kodla" de. Böylece yanlış yola girmeden ilerlersin.
+
+--------------------------------------------------------------------------------
+4. PROJEYİ BİLGİSAYARINA İNDİRME VE İLK KURULUM
+--------------------------------------------------------------------------------
+1. GitHub hesabına giriş yap ve `yyu-teknoloji-toplulugu` organizasyon
+   davetini kabul ettiğinden emin ol.
+2. Bilgisayarında projeler için bir klasör aç (ör. `Belgeler/Projeler`),
+   içinde terminali aç ve şu komutu çalıştır:
+     git clone https://github.com/yyu-teknoloji-toplulugu/parfum-crm-sistemi.git
+3. Klasöre gir:
+     cd parfum-crm-sistemi
+4. Antigravity uygulamasından **Open Folder / Projects** diyerek bu
+   `parfum-crm-sistemi` klasörünü aç.
+5. Ortam değişkenleri (DevOps #6 tamamlandığında):
+   - `.env.example` dosyasını kopyalayıp aynı klasörde `.env` adıyla kaydet.
+   - İçindeki geliştirme ayarlarını kullan. (DİKKAT: `.env` dosyası asla
+     GitHub'a gönderilmez, `.gitignore` tarafından otomatik gizlenir.)
+
+--------------------------------------------------------------------------------
+5. TAKIM İÇİ ÇALIŞMA AKIŞI (GITHUB PROJECTS + BRANCH + PR)
+--------------------------------------------------------------------------------
+Projedeki tüm işlerimiz ortak **Master Board** panosundan yürütülür:
+Link: https://github.com/orgs/yyu-teknoloji-toplulugu/projects/1
+
+Adım Adım Görev Tamamlama Döngüsü:
+1. GÖREVİNİ BUL:
+   - Master Board'a gir ve kendi adına atanmış (`Assignees`) görevleri incele.
+   - Hangi alanın hangi görevle bağlantılı olduğunu görmek için Issue içindeki
+     "Bağımlılıklar" kısmını mutlaka oku.
+2. KARTI TAŞI:
+   - Göreve başlarken panodaki kartını `Todo` sütunundan `Üzerinde çalışılanlar`
+     sütununa sürükle.
+3. YENİ BRANCH AÇ (ASLA `main` ÜZERİNDE ÇALIŞMA!):
+   - Terminalde her yeni iş için önce güncel `main`'i çek:
+       git checkout main
+       git pull origin main
+   - Sonra kendi görevin için branch aç (`feat/` yeni özellik, `fix/` hata):
+       git checkout -b feat/kisa-gorev-adi
+     (Örnek: `feat/login-ekrani` veya `feat/prisma-sema`)
+4. KODLA VE KONTROL ET:
+   - Antigravity ile görevini kodla, bitince `pnpm lint` ve `pnpm build` (veya
+     görev dokümanındaki adımları) çalıştırıp hata olmadığından emin ol.
+5. COMMIT VE PUSH AT:
+       git status
+       git add .
+       git commit -m "feat: kısa ve anlaşılır açıklama (#ISSUE_NUMARASI)"
+       git push -u origin feat/kisa-gorev-adi
+6. PULL REQUEST (PR) AÇ:
+   - GitHub repo sayfasına gir → çıkan **"Compare & pull request"** butonuna bas.
+   - Açıklama kısmına MUTLAKA şu ifadeyi yaz (ör. Issue #19 için):
+       Closes #19
+   - PR açıldığında otomatik olarak Proje Lideri Barış Someroğlu'na
+     (`@barissomeroglu10`) inceleme için düşecektir.
+   - Panodaki kartını `In Review (PR)` sütununa çek.
+   - Onaylanıp `main`'e birleştirildiğinde kartın `Done` olur!
+
+--------------------------------------------------------------------------------
+6. ASLA UNUTULMAMASI GEREKEN 5 ALTIN KURAL (KVKK & GÜVENLİK)
+--------------------------------------------------------------------------------
+Bu proje D&P Perfumum dükkanının GERÇEK müşterileri için kullanılacaktır!
+1. Gerçek müşteri telefon numarası, ad-soyad veya alışveriş kayıtlarını asla
+   kodun içine, test dosyalarına veya GitHub'a yükleme.
+2. `.env` dosyasını, veritabanı şifrelerini veya JWT anahtarlarını asla kodda
+   düz metin olarak yazma.
+3. Doğrudan `main` branch'ine push yapmaya çalışma; her şey PR ile ilerler.
+4. Bilmediğin veya takıldığın bir şeyde saatlerce tek başına boğulma:
+   Hatanın ekran görüntüsünü + ne denediğini komite grubumuzda paylaş.
+5. Yapay zekânın yazdığı kodu körü körüne kopyalama; anlamadığın her yeri
+   Antigravity'e sorarak öğren!
+
+Başarılar! Hep birlikte harika bir gerçek dünya ürünü çıkaracağız.
+— YYÜ Teknoloji Topluluğu Yazılım Geliştirme Komitesi
+================================================================================
