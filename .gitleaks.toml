@@ -1,0 +1,15 @@
+title = "D&P Perfumum CRM — Gitleaks Secret Scan Config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Yalnızca açıkça örnek/yer tutucu olan geliştirme ve CI değerlerine izin ver"
+regexTarget = "line"
+regexes = [
+  '''change_me_local_dev_password''',
+  '''replace_with_min_32_char_random_access_secret''',
+  '''replace_with_min_32_char_random_refresh_secret''',
+  '''replace_with_strong_backup_encryption_passphrase''',
+  '''postgresql://ci:ci@localhost:5432/ci_validate''',
+]
