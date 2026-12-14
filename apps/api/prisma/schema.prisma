@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Sistem içi personel yetkilendirme rolleri (RBAC)
+enum UserRole {
+  OWNER
+  STAFF
+}
+
+/// D&P Perfumum yetkili personel tablosu (temel başlangıç modeli)
+/// Tam CRM tabloları (customers, products, product_variants, orders, order_items, audit_logs)
+/// Veritabanı Mimarı PR'ı ile bu şemaya eklenecektir.
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  fullName     String   @map("full_name")
+  passwordHash String   @map("password_hash")
+  role         UserRole @default(STAFF)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}

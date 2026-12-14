@@ -1,0 +1,36 @@
+{
+  "name": "parfum-crm-sistemi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "D&P Perfumum CRM ve Geçmiş Sipariş Sorgulama Sistemi Monorepo",
+  "packageManager": "pnpm@10.10.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "prisma:validate": "pnpm --filter @parfum-crm/api prisma:validate",
+    "prisma:generate": "pnpm --filter @parfum-crm/api prisma:generate",
+    "db:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d db",
+    "db:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
+    "db:logs": "docker compose -f infra/docker-compose.yml --env-file .env logs -f db",
+    "docker:up": "docker compose -f infra/docker-compose.yml --env-file .env --profile full up -d --build",
+    "docker:down": "docker compose -f infra/docker-compose.yml --env-file .env --profile full down"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "turbo": "^2.5.2",
+    "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma"
+    ]
+  }
+}
