@@ -1,5 +1,4 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
 import { isIP } from 'node:net';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -14,13 +13,15 @@ export const AuditAction = {
 
 export type AuditActionCode = (typeof AuditAction)[keyof typeof AuditAction];
 
+export type AuditMetadata = Record<string, string | number | boolean | null>;
+
 export interface AuditRecordInput {
   action: AuditActionCode;
   entityType: string;
   actorUserId?: string | null;
   entityId?: string | null;
   /** KVKK: e-posta, ad-soyad, telefon, parola YAZILMAZ; yalnızca neden kodu gibi alanlar. */
-  metadata?: Prisma.InputJsonObject;
+  metadata?: AuditMetadata;
   ipAddress?: string | null;
 }
 

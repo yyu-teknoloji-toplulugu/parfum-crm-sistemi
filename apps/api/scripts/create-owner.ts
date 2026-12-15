@@ -118,7 +118,8 @@ async function main(): Promise<void> {
 
     const passwordHash = await argon2.hash(password, ARGON2_OPTIONS);
 
-    const user = await prisma.$transaction(async (tx) => {
+    const user = await prisma.$transaction(
+      async (tx: import('@prisma/client').Prisma.TransactionClient) => {
       const created = await tx.user.create({
         data: { email, fullName, passwordHash, role: 'OWNER' },
         select: { id: true },

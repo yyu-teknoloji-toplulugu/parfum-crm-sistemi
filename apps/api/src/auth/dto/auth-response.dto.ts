@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { UserRole } from '@prisma/client';
+import { USER_ROLES, type UserRole } from '@parfum-crm/shared';
 
 /** Parola veya token özeti içermeyen, dışarıya açılabilir kullanıcı görünümü. */
 export class AuthUserResponseDto {
@@ -12,7 +12,11 @@ export class AuthUserResponseDto {
   @ApiProperty({ example: 'personel@ornek.com' })
   email!: string;
 
-  @ApiProperty({ enum: UserRole, enumName: 'UserRole', description: 'OWNER: Dükkan Sahibi, STAFF: Kasa/Satış' })
+  @ApiProperty({
+    enum: [...USER_ROLES],
+    enumName: 'UserRole',
+    description: 'OWNER: Dükkan Sahibi, STAFF: Kasa/Satış',
+  })
   role!: UserRole;
 
   @ApiProperty({ type: String, format: 'date-time', nullable: true })
