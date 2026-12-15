@@ -7,24 +7,243 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// =============================================================================
+// ENUM TANIMLARI (snake_case PostgreSQL eşlemeleri)
+// =============================================================================
+
 /// Sistem içi personel yetkilendirme rolleri (RBAC)
 enum UserRole {
   OWNER
   STAFF
+
+  @@map("user_role")
 }
 
-/// D&P Perfumum yetkili personel tablosu (temel başlangıç modeli)
-/// Tam CRM tabloları (customers, products, product_variants, orders, order_items, audit_logs)
-/// Veritabanı Mimarı PR'ı ile bu şemaya eklenecektir.
+/// D&P Perfumum ürün cinsiyet kategorisi (Kadın ayrı; Erkek & Unisex birleşik)
+enum ProductGender {
+  WOMEN
+  MEN_UNISEX
+
+  @@map("product_gender")
+}
+
+/// Standart veya özel kutulu/paketli parfüm serisi
+enum ProductSeriesType {
+  STANDARD
+  SPECIAL_SERIES
+
+  @@map("product_series_type")
+}
+
+/// Varyant ambalaj/şişe tipi
+enum PackagingType {
+  STANDARD
+  SPECIAL_BOXED
+
+  @@map("packaging_type")
+}
+
+/// Müşteri iletişim ve sipariş kanalları
+enum ContactChannel {
+  IN_STORE
+  PHONE
+  WHATSAPP
+  INSTAGRAM
+  TIKTOK
+
+  @@map("contact_channel")
+}
+
+/// Sipariş teslimat/durum akışı (Tamamlandı / Eksik Ürün / İptal / İade)
+enum OrderStatus {
+  COMPLETED
+  MISSING_ITEM
+  CANCELLED
+  REFUNDED
+
+  @@map("order_status")
+}
+
+/// Sipariş kalemi teslimat durumu (Eksik ürün takibi)
+enum ItemFulfillmentStatus {
+  DELIVERED
+  MISSING
+
+  @@map("item_fulfillment_status")
+}
+
+/// Kasa ödeme yöntemleri
+enum PaymentMethod {
+  CASH
+  CARD
+  TRANSFER
+  MIXED
+
+  @@map("payment_method")
+}
+
+// =============================================================================
+// MODELLER (docs/crm-database.md v1.0 ile birebir uyumlu)
+// =============================================================================
+
+/// D&P Perfumum yetkili personel ve yönetici hesapları
 model User {
-  id           String   @id @default(uuid())
-  email        String   @unique
-  fullName     String   @map("full_name")
-  passwordHash String   @map("password_hash")
-  role         UserRole @default(STAFF)
-  isActive     Boolean  @default(true) @map("is_active")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName         String    @map("full_name") @db.VarChar(120)
+  email            String    @unique @db.VarChar(255)
+  passwordHash     String    @map("password_hash") @db.Text
+  role             UserRole  @default(STAFF)
+  refreshTokenHash String?   @map("refresh_token_hash") @db.Text
+  isActive         Boolean   @default(true) @map("is_active")
+  lastLoginAt      DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdCustomers Customer[] @relation("CustomerCreatedBy")
+  createdOrders    Order[]    @relation("OrderCreatedBy")
+  auditLogs        AuditLog[] @relation("AuditLogActor")
 
   @@map("users")
+}
+
+/// KVKK veri minimizasyonuna uygun müşteri kartları (CRM)
+/// Not: Aktif müşterilerde telefon tekilliği partial unique index ile sağlanır
+/// (uq_customers_phone_active WHERE deleted_at IS NULL).
+model Customer {
+  id                String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName          String         @map("full_name") @db.VarChar(120)
+  phone             String         @db.VarChar(20)
+  contactChannel    ContactChannel @default(IN_STORE) @map("contact_channel")
+  preferredFamilies String[]       @default([]) @map("preferred_families")
+  preferredNotes    String[]       @default([]) @map("preferred_notes")
+  loyaltyNote       String?        @map("loyalty_note") @db.Text
+  kvkkConsentAt     DateTime?      @map("kvkk_consent_at") @db.Timestamptz(6)
+  lastOrderAt       DateTime?      @map("last_order_at") @db.Timestamptz(6)
+  totalOrdersCount  Int            @default(0) @map("total_orders_count")
+  createdByUserId   String         @map("created_by_user_id") @db.Uuid
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?      @map("deleted_at") @db.Timestamptz(6)
+
+  createdBy User    @relation("CustomerCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  orders    Order[]
+
+  @@index([createdByUserId], map: "idx_customers_created_by_user_id")
+  @@map("customers")
+}
+
+/// D&P Perfumum ürün ve koku kataloğu (marka muadil adı tutulmaz, yalnızca D&P kodu)
+model Product {
+  id                 String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code               String            @db.VarChar(16)
+  gender             ProductGender
+  seriesType         ProductSeriesType @default(STANDARD) @map("series_type")
+  fragranceFamily    String            @map("fragrance_family") @db.VarChar(64)
+  topNotes           String[]          @default([]) @map("top_notes")
+  middleNotes        String[]          @default([]) @map("middle_notes")
+  baseNotes          String[]          @default([]) @map("base_notes")
+  /// PostgreSQL trigger (trg_products_sync_all_notes_normalized) ile otomatik doldurulur ve GIN indeksle aranır.
+  allNotesNormalized String[]          @default([]) @map("all_notes_normalized")
+  isActive           Boolean           @default(true) @map("is_active")
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  variants   ProductVariant[]
+  orderItems OrderItem[]
+
+  @@unique([code, gender], map: "products_code_gender_key")
+  @@map("products")
+}
+
+/// Parfüm hacim (50cc / 100cc), ambalaj tipi, fiyat ve anlık stok varyantları
+model ProductVariant {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  productId         String        @map("product_id") @db.Uuid
+  sku               String        @unique @db.VarChar(64)
+  volumeMl          Int           @map("volume_ml")
+  packagingType     PackagingType @default(STANDARD) @map("packaging_type")
+  unitPrice         Decimal       @map("unit_price") @db.Decimal(10, 2)
+  stockQuantity     Int           @default(0) @map("stock_quantity")
+  minStockThreshold Int           @default(3) @map("min_stock_threshold")
+  isActive          Boolean       @default(true) @map("is_active")
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+
+  @@unique([productId, volumeMl, packagingType], map: "uq_product_variants_product_volume_packaging")
+  @@unique([id, productId], map: "uq_product_variants_id_product")
+  @@map("product_variants")
+}
+
+/// Satış ve geçmiş sipariş başlıkları (Eksik ürün / Tamamlandı akışı dahil)
+model Order {
+  id              String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderNumber     String         @unique @map("order_number") @db.VarChar(32)
+  customerId      String         @map("customer_id") @db.Uuid
+  createdByUserId String         @map("created_by_user_id") @db.Uuid
+  channel         ContactChannel @default(IN_STORE)
+  status          OrderStatus    @default(COMPLETED)
+  paymentMethod   PaymentMethod  @default(CASH) @map("payment_method")
+  subtotalAmount  Decimal        @map("subtotal_amount") @db.Decimal(10, 2)
+  discountAmount  Decimal        @default(0) @map("discount_amount") @db.Decimal(10, 2)
+  totalAmount     Decimal        @map("total_amount") @db.Decimal(10, 2)
+  orderNote       String?        @map("order_note") @db.Text
+  orderedAt       DateTime       @default(now()) @map("ordered_at") @db.Timestamptz(6)
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  customer  Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  createdBy User        @relation("OrderCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  items     OrderItem[]
+
+  @@index([customerId, orderedAt(sort: Desc)], map: "idx_orders_customer_ordered_at_desc")
+  @@index([status, orderedAt(sort: Desc)], map: "idx_orders_status_ordered_at_desc")
+  @@index([channel, orderedAt(sort: Desc)], map: "idx_orders_channel_ordered_at_desc")
+  @@index([createdByUserId], map: "idx_orders_created_by_user_id")
+  @@map("orders")
+}
+
+/// Sipariş kalemleri (fiyat snapshot, eksik ürün durumu ve hediye bilgisi)
+model OrderItem {
+  id                String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId           String                @map("order_id") @db.Uuid
+  productId         String                @map("product_id") @db.Uuid
+  productVariantId  String                @map("product_variant_id") @db.Uuid
+  quantity          Int
+  unitPriceSnapshot Decimal               @map("unit_price_snapshot") @db.Decimal(10, 2)
+  lineTotal         Decimal               @map("line_total") @db.Decimal(10, 2)
+  fulfillmentStatus ItemFulfillmentStatus @default(DELIVERED) @map("fulfillment_status")
+  fulfilledAt       DateTime?             @map("fulfilled_at") @db.Timestamptz(6)
+  isGift            Boolean               @default(false) @map("is_gift")
+  giftRecipient     String?               @map("gift_recipient") @db.VarChar(120)
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  productVariant ProductVariant @relation(fields: [productVariantId, productId], references: [id, productId], onDelete: Restrict)
+
+  @@index([productId, orderId], map: "idx_order_items_product_order")
+  @@index([orderId], map: "idx_order_items_order_id")
+  @@index([productVariantId], map: "idx_order_items_variant_id")
+  @@map("order_items")
+}
+
+/// KVKK ve güvenlik denetim kayıtları (append-only; metadata içinde PII/telefon yasaktır)
+model AuditLog {
+  id          BigInt   @id @default(autoincrement())
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  action      String   @db.VarChar(64)
+  entityType  String   @map("entity_type") @db.VarChar(50)
+  entityId    String?  @map("entity_id") @db.Uuid
+  metadata    Json     @default("{}") @db.JsonB
+  ipAddress   String?  @map("ip_address") @db.Inet
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor User? @relation("AuditLogActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt(sort: Desc)], map: "idx_audit_logs_entity_created_at")
+  @@index([actorUserId, createdAt(sort: Desc)], map: "idx_audit_logs_actor_created_at")
+  @@map("audit_logs")
 }
