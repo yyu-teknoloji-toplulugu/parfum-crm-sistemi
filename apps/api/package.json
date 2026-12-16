@@ -9,6 +9,7 @@
     "lint": "eslint src",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json",
     "create-owner": "node scripts/create-owner.ts",
+    "security:audit": "node scripts/security-qa-audit.ts",
     "prisma:validate": "prisma validate --schema=prisma/schema.prisma",
     "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
     "db:seed": "node prisma/seed.ts"
