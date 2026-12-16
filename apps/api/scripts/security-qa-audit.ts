@@ -147,7 +147,7 @@ async function runLiveApiAudit(baseUrl: string): Promise<AuditCheckResult[]> {
   return results;
 }
 
-async function main(): Promise<void> {
+async function runSecurityQaAudit(): Promise<void> {
   const urlArg = process.argv.find((arg) => arg.startsWith('--url='));
   const results = runStaticAudit();
 
@@ -170,7 +170,7 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((error: unknown) => {
+runSecurityQaAudit().catch((error: unknown) => {
   const message = error instanceof Error ? error.message : 'Bilinmeyen denetim hatası';
   process.stderr.write(`[ERROR] Güvenlik denetimi başarısız: ${message}\n`);
   process.exit(1);
