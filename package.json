@@ -15,6 +15,7 @@
     "typecheck": "turbo run typecheck",
     "prisma:validate": "pnpm --filter @parfum-crm/api prisma:validate",
     "prisma:generate": "pnpm --filter @parfum-crm/api prisma:generate",
+    "db:seed": "pnpm --filter @parfum-crm/api db:seed",
     "db:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d db",
     "db:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
     "db:logs": "docker compose -f infra/docker-compose.yml --env-file .env logs -f db",
