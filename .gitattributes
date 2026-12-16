@@ -1,0 +1,10 @@
+* text=auto
+
+# Shell scriptleri ve Linux otomasyon dosyalari her platformda LF olmak zorundadir
+*.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf
+*.cron text eol=lf
+*.sql text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf

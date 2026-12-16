@@ -1,0 +1,14 @@
+[Unit]
+Description=D&P Perfumum CRM — Gunluk Sifreli PostgreSQL Yedekleme Zamanlayicisi
+
+[Timer]
+# Her gece 03:00'te calisir (sunucu yerel saatine gore, ornek: Europe/Istanbul)
+OnCalendar=*-*-* 03:00:00
+# Sunucu 03:00'te kapaliysa acildiginda kacirilan yedegi otomatik tamamlar
+Persistent=true
+# Ayni anda calisan diger sistem isleriyle disk I/O cakismasini azaltir
+RandomizedDelaySec=5m
+Unit=parfum-crm-backup.service
+
+[Install]
+WantedBy=timers.target
