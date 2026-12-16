@@ -84,14 +84,23 @@ async function bootstrap(): Promise<void> {
   if (!isProduction) {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('D&P Perfumum CRM API')
-      .setDescription('Müşteri İlişkileri Yönetimi ve Geçmiş Sipariş Sorgulama API Sözleşmesi')
-      .setVersion('0.1.0')
+      .setDescription(
+        'D&P Perfumum Mağaza Kasa Hızlı Müşteri Arama (CRM), 204 Ürünlü Parfüm Kataloğu ' +
+          've Geçmiş Sipariş Sorgulama OpenAPI 3.0 Sözleşmesi',
+      )
+      .setVersion('0.2.0')
       .addBearerAuth()
       .addCookieAuth(REFRESH_COOKIE_NAME)
+      .addTag('Auth', 'Personel kimlik doğrulama, JWT yenileme ve oturum yönetimi')
+      .addTag('Customers', 'KVKK uyumlu müşteri kartları, kasa hızlı arama ve son sipariş özeti')
+      .addTag('Products', '204 ürünlü D&P parfüm kataloğu (U- kodları) ve 50/55/100cc varyant yönetimi')
+      .addTag('Health', 'API servis sağlık kontrolü')
       .build();
 
     const document = SwaggerModule.createDocument(app, swaggerConfig);
-    SwaggerModule.setup('api/docs', app, document);
+    SwaggerModule.setup('api/docs', app, document, {
+      jsonDocumentUrl: 'api/docs-json',
+    });
   }
 
   const host = process.env.API_HOST ?? '0.0.0.0';
