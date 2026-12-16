@@ -13,6 +13,7 @@
 *.dump
 *.enc
 *.gpg
+*.sql.gz.enc.sha256
 backups/
 
 # Bağımlılıklar ve derleme çıktıları

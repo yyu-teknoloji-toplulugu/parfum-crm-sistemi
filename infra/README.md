@@ -33,23 +33,37 @@ pnpm docker:up
 pnpm docker:down
 ```
 
-## 4. KVKK Uyumlu Şifreli Yedekleme ve Geri Yükleme
+## 4. KVKK Uyumlu Otomatik Şifreli Yedekleme ve Güvenli Geri Yükleme
 
-Yedek dosyaları diske şifresiz yazılmadan doğrudan `gzip` + `AES-256-CBC (PBKDF2)` ile şifrelenir ve `backups/` klasörüne kaydedilir (`backups/` ve `*.enc` dosyaları `.gitignore` kapsamındadır, asla repoya eklenmez):
+Yedek dosyaları diske şifresiz yazılmadan doğrudan `pg_dump` → `gzip -9` → `AES-256-CBC (PBKDF2, 600.000 iterasyon)` boru hattı ile şifrelenir, `.sha256` bütünlük özeti üretilir ve `backups/` klasörüne `chmod 600` ile kaydedilir (`backups/`, `*.enc` ve `*.sql.gz.enc.sha256` dosyaları `.gitignore` kapsamındadır, asla repoya eklenmez).
+
+> Detaylı felaket kurtarma runbook'u, 3-2-1 stratejisi, anahtar yönetimi ve KVKK Madde 7 prosedürü için bkz. [`docs/backup-and-restore.md`](../docs/backup-and-restore.md).
+
+### Manuel Yedekleme, Doğrulama ve Geri Yükleme
 
 ```bash
-chmod +x infra/scripts/backup-db.sh infra/scripts/restore-db.sh
+chmod 750 infra/scripts/backup-db.sh infra/scripts/verify-backup.sh infra/scripts/restore-db.sh
+
+# 1. Şifreli yedek alma (atomik yazma + SHA-256 + otomatik akış doğrulaması)
 ./infra/scripts/backup-db.sh
+
+# 2. Yedek doğrulama (hızlı akış testi ve geçici DB'de tam restore tatbikatı)
+./infra/scripts/verify-backup.sh --require-checksum ./backups/parfum_crm_YYYYMMDDTHHMMSSZ.sql.gz.enc
+./infra/scripts/verify-backup.sh --require-checksum --full ./backups/parfum_crm_YYYYMMDDTHHMMSSZ.sql.gz.enc
+
+# 3. Güvenli geri yükleme (ön doğrulama + çift onay + otomatik pre-restore emniyet yedeği)
+./infra/scripts/restore-db.sh --require-checksum ./backups/parfum_crm_YYYYMMDDTHHMMSSZ.sql.gz.enc
 ```
 
-Geri yükleme:
+### Otomatik Günlük Yedekleme Seçenekleri
 
-```bash
-./infra/scripts/restore-db.sh ./backups/parfum_crm_YYYYMMDDTHHMMSSZ.sql.gz.enc
-```
-
-Günlük otomatik yedekleme için örnek cron satırı (her gece 03:00):
-
-```cron
-0 3 * * * /path/to/parfum-crm-sistemi/infra/scripts/backup-db.sh >> /var/log/parfum-crm-backup.log 2>&1
-```
+- **Seçenek A — Docker Compose `backup` Profili (`profiles: ["backup"]`):**
+  ```bash
+  pnpm docker:backup:up
+  pnpm docker:backup:logs
+  pnpm docker:backup:down
+  ```
+- **Seçenek B — Linux `systemd` Timer (Önerilen Host Kurulumu):**
+  [`infra/systemd/parfum-crm-backup.service`](./systemd/parfum-crm-backup.service) ve [`infra/systemd/parfum-crm-backup.timer`](./systemd/parfum-crm-backup.timer) şablonlarını `/etc/systemd/system/` altına kopyalayıp etkinleştirin.
+- **Seçenek C — Klasik `cron`:**
+  [`infra/cron/parfum-crm-backup.cron`](./cron/parfum-crm-backup.cron) şablonunu kullanın.

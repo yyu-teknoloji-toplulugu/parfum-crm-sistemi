@@ -1,0 +1,16 @@
+# ==============================================================================
+# D&P Perfumum CRM — Cron Otomatik Gunluk PostgreSQL Yedekleme Sablonu
+# ==============================================================================
+# Kurulum (Linux sunucu):
+#   1. Asagidaki '/opt/parfum-crm-sistemi' yolunu kendi kurulum yolunuzla degistirin.
+#   2. Kullanici cron'una ekleyin: crontab -e
+#      veya /etc/cron.d/parfum-crm-backup olarak root/servis kullanicisi ile yerlestirin.
+#   3. Log dosyasi icin izin: sudo touch /var/log/parfum-crm-backup.log && sudo chmod 640 /var/log/parfum-crm-backup.log
+# ==============================================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+CRON_TZ=Europe/Istanbul
+
+# Her gece saat 03:00'te KVKK uyumlu sifreli pg_dump yedegi al
+0 3 * * * /opt/parfum-crm-sistemi/infra/scripts/backup-db.sh >> /var/log/parfum-crm-backup.log 2>&1

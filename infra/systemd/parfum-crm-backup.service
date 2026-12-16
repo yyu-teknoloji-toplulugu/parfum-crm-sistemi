@@ -1,0 +1,19 @@
+[Unit]
+Description=D&P Perfumum CRM — KVKK Uyumlu Sifreli PostgreSQL 17 Gunluk Yedekleme
+Documentation=file:///opt/parfum-crm-sistemi/docs/backup-and-restore.md
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# CANLI KURULUMDA: Kendi sunucunuzdaki servis kullanicisi ve repo yolu ile guncelleyin
+User=parfum-crm
+Group=docker
+WorkingDirectory=/opt/parfum-crm-sistemi
+ExecStart=/opt/parfum-crm-sistemi/infra/scripts/backup-db.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=parfum-crm-backup
