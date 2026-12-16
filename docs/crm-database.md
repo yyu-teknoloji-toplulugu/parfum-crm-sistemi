@@ -21,11 +21,11 @@ Bu belge, Van şehir merkezindeki **D&P Perfumum** mağazasının günlük kasa,
 
 | # | D&P Perfumum Gerçek İş Kuralı (Diyar Türlü) | Veritabanı Karşılığı |
 | --- | --- | --- |
-| 1 | Parfüm kodları bir harf ve yanında sayıdan oluşur (`A2`, `A10`, `C20` vb.) | `products.code` (`CHECK (code ~ '^[A-Z][0-9]+$')`, büyük harf normalize) |
+| 1 | Parfüm kodları harf+sayı (`A2`, `A10`, `C20`) ve Unisex/Niche serilerde `U-` önekli (`U-C4`, `U-TY11`, `U-M5`) formattadır | `products.code` (`CHECK (code ~ '^(U-)?[A-Z]{1,2}[0-9]+$')`, büyük harf normalize) |
 | 2 | Kadın ayrı; Erkek ve Unisex birleşik kategoridir | `product_gender` ENUM: `('WOMEN', 'MEN_UNISEX')` |
 | 3 | Marka muadil adı tutulmaz; sadece D&P kodu yazılır | `inspired_by` sütunu bilinçli olarak şemaya alınmadı; ana tanımlayıcı `products.code` |
 | 4 | Koku içeriklerinin sabit listesi mevcuttur | `products.fragrance_family`, `top_notes`, `middle_notes`, `base_notes` + `all_notes_normalized` (`GIN` indeks; başlangıç verisi `#9` ile yüklenecek) |
-| 5 | Standart hacimler yalnızca `50cc` ve `100cc` olmak üzere 2 seçenektir | `product_variants.volume_ml` (`CHECK (volume_ml IN (50, 100))`, `1 cc = 1 ml`) |
+| 5 | Standart hacimler `50cc` ve `100cc`; Özel serilerde (Niche / Color Niche) `55cc` ve `100cc` seçenekleri bulunur | `product_variants.volume_ml` (`CHECK (volume_ml IN (50, 55, 100))`, `1 cc = 1 ml`) |
 | 6–7 | Özel seriler kutulu ve özel paketlidir; fiyatları standart seriden farklıdır | `products.series_type` (`STANDARD` / `SPECIAL_SERIES`) + `product_variants.packaging_type` (`STANDARD` / `SPECIAL_BOXED`) + varyant bazlı `unit_price` |
 | 8 | Sistemde anlık stok takibi yapılacaktır | `product_variants.stock_quantity` + `min_stock_threshold` + sipariş transaction'ında atomik stok düşümü/iadesi |
 | 9 | Müşteriler Instagram ve TikTok üzerinden de iletişime geçmektedir | `customers.contact_channel` ve `orders.channel` içinde `IN_STORE`, `PHONE`, `WHATSAPP`, `INSTAGRAM`, `TIKTOK` desteği |
@@ -276,7 +276,7 @@ Diyar Türlü'nün iş kuralları gereği **marka muadil adı tutulmaz**; ürün
 | Sütun | Tip | Kısıtlama | Açıklama |
 | --- | --- | --- | --- |
 | `id` | `UUID` | `PRIMARY KEY DEFAULT gen_random_uuid()` | Benzersiz ürün kimliği |
-| `code` | `VARCHAR(16)` | `NOT NULL CHECK (code ~ '^[A-Z][0-9]+$')` | D&P ürün kodu (`A2`, `A10`, `C20` vb., tire yok, büyük harf normalize) |
+| `code` | `VARCHAR(16)` | `NOT NULL CHECK (code ~ '^(U-)?[A-Z]{1,2}[0-9]+$')` | D&P ürün kodu (`A1`, `A10`, `C20`, Unisex/Niche: `U-C4`, `U-TY11`, büyük harf normalize) |
 | `gender` | `product_gender` | `NOT NULL` | `WOMEN` (Kadın) veya `MEN_UNISEX` (Erkek & Unisex birleşik) |
 | `series_type` | `product_series_type` | `NOT NULL DEFAULT 'STANDARD'` | `STANDARD` (normal seri) veya `SPECIAL_SERIES` (özel kutulu/paketli seri) |
 | `fragrance_family` | `VARCHAR(64)` | `NOT NULL` | Ana koku ailesi (Odunsu, Çiçeksi, Oryantal, Ferah, Baharatlı vb.) |
@@ -301,7 +301,7 @@ Her D&P parfümünün **50cc** ve **100cc** hacim seçeneklerini, standart/özel
 | `id` | `UUID` | `PRIMARY KEY DEFAULT gen_random_uuid()` | Benzersiz varyant kimliği |
 | `product_id` | `UUID` | `NOT NULL REFERENCES products(id) ON DELETE RESTRICT` | Bağlı olduğu parfüm |
 | `sku` | `VARCHAR(64)` | `NOT NULL UNIQUE` | Stok kodu (ör. `W-A2-50CC-STD`, `MU-C20-100CC-SPC`) |
-| `volume_ml` | `INTEGER` | `NOT NULL CHECK (volume_ml IN (50, 100))` | Hacim (`50` = 50cc, `100` = 100cc) |
+| `volume_ml` | `INTEGER` | `NOT NULL CHECK (volume_ml IN (50, 55, 100))` | Hacim (`50` = 50cc, `55` = 55cc Niche/Color, `100` = 100cc) |
 | `packaging_type` | `packaging_type` | `NOT NULL DEFAULT 'STANDARD'` | `STANDARD` veya `SPECIAL_BOXED` (özel seri kutulu/özel paketli) |
 | `unit_price` | `NUMERIC(10, 2)` | `NOT NULL CHECK (unit_price >= 0)` | Güncel birim satış fiyatı (özel serilerde normallerden farklı fiyatlanır) |
 | `stock_quantity` | `INTEGER` | `NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0)` | Anlık stok adedi (satışta atomik düşer, iptalde/tedarikte artar) |
