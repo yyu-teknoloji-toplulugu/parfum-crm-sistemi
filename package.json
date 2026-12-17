@@ -25,7 +25,7 @@
     "docker:backup:down": "docker compose -f infra/docker-compose.yml --env-file .env --profile backup down",
     "docker:backup:logs": "docker compose -f infra/docker-compose.yml --env-file .env --profile backup logs -f backup"
   },
-  "devDependencies": {
+    "devDependencies": {
     "@types/node": "^22.15.3",
     "turbo": "^2.5.2",
     "typescript": "^5.8.3"
@@ -34,7 +34,8 @@
     "onlyBuiltDependencies": [
       "@prisma/client",
       "@prisma/engines",
-      "prisma"
+      "prisma",
+      "argon2"
     ]
   }
 }
