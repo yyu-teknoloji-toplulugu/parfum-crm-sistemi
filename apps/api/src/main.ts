@@ -94,6 +94,7 @@ async function bootstrap(): Promise<void> {
       .addTag('Auth', 'Personel kimlik doğrulama, JWT yenileme ve oturum yönetimi')
       .addTag('Customers', 'KVKK uyumlu müşteri kartları, kasa hızlı arama ve son sipariş özeti')
       .addTag('Products', '204 ürünlü D&P parfüm kataloğu (U- kodları) ve 50/55/100cc varyant yönetimi')
+      .addTag('Orders', 'Atomik sipariş kaydı, eksik ürün teslimi, müşteri zaman çizelgesi ve çoklu filtreli arama')
       .addTag('Health', 'API servis sağlık kontrolü')
       .build();
 
