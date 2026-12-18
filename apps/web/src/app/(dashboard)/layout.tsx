@@ -38,13 +38,7 @@ export default function DashboardLayout({
 
     async function checkSession() {
       try {
-        const session = await authApi.refresh();
-
-        if (!session) {
-          if (active) router.replace('/login');
-          return;
-        }
-
+        // apiRequest accessToken yoksa otomatik olarak /api/auth/refresh dener.
         const currentUser = await authApi.me();
 
         if (active) {

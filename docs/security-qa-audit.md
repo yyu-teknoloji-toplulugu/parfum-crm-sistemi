@@ -8,16 +8,18 @@
 
 ## 1. Faz 1 Güvenlik & Mimari Denetim Raporu (Ana Branch Doğrulaması)
 
-`main` branch'ine birleştirilen altyapı, veritabanı, CI/CD, UI/UX sözleşmeleri ve kimlik doğrulama katmanı (`#3`, `#6`, `#10`, `#11`, `#12`, `#14`, `#15`, `#16`) kod seviyesinde incelenmiş ve aşağıdaki güvenlik kontrolleri doğrulanmıştır:
+`main` branch'ine birleştirilen altyapı, veritabanı, CI/CD, UI/UX, kimlik doğrulama, Müşteri/Katalog CRUD API ve Web Auth paneli (`#3`, `#6`, `#10`, `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#17`, `#19`) kod seviyesinde incelenmiş ve aşağıdaki güvenlik kontrolleri doğrulanmıştır:
 
 | Güvenlik Alanı | Doğrulanan Dosya / Bileşen | Denetim Sonucu |
 | --- | --- | --- |
 | **Kimlik Doğrulama & Parola** | `apps/api/src/auth/password.service.ts`, `auth.service.ts` | **GEÇTİ** — OWASP `Argon2id` (`memoryCost: 19456`, `timeCost: 2`), bilinmeyen kullanıcıda zamanlama saldırısına karşı `burnVerificationTime`, tüm giriş hatalarında tek tip mesaj (`GENERIC_LOGIN_ERROR`). |
 | **JWT & Refresh Token Rotasyonu** | `apps/api/src/auth/token.service.ts`, `refresh-cookie.service.ts` | **GEÇTİ** — `HS256` ve `issuer` sabitlenmiş; `typ: 'access' \| 'refresh'` ayrımı; `timingSafeEqual` SHA-256 doğrulaması; token çalınma/tekrar kullanımında oturum iptali + `AUTH_REFRESH_REUSE` audit kaydı; `HttpOnly; SameSite=Strict; path=/api/auth` cookie. |
 | **Global Auth & RBAC** | `apps/api/src/app.module.ts`, `jwt-auth.guard.ts`, `roles.guard.ts` | **GEÇTİ** — Global `APP_GUARD` zinciri (`ThrottlerGuard` → `JwtAuthGuard` → `RolesGuard`). Her istekte DB'den `isActive` kontrolü ile pasif personel erişimi anında kesilir. |
+| **Müşteri CRM & Katalog CRUD (`#17`)** | `apps/api/src/customers/*`, `apps/api/src/products/*` | **GEÇTİ** — Tüm `:id`/:variantId parametrelerinde `ParseUUIDPipe`, yalnızca parametreli `$queryRaw` + `escapeSqlLike`, varsayılan `maskPhone()`, `POST /customers/:id/reveal-phone` üzerinde `audit_logs`, KVKK anonimleştirme (`DELETE /customers/:id`) ve katalog yönetiminde `@Roles('OWNER')`. |
+| **Web Auth & Korumalı Panel (`#19`)** | `apps/web/src/lib/api-client.ts`, `login/page.tsx`, `(dashboard)/layout.tsx` | **GEÇTİ** — `accessToken` yalnızca bellekte (`localStorage`/`sessionStorage` yok), `credentials: 'include'`, `dangerouslySetInnerHTML` yok. Ayrıca `.env.example` (`.../api`) uyumu için `API_BASE_URL` çift `/api/api` normalizasyonu eklendi. |
 | **Girdi Doğrulama & Hata Maskeleme** | `apps/api/src/main.ts`, `http-exception.filter.ts`, `login.dto.ts` | **GEÇTİ** — `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, validationError: { target: false, value: false } })`; exception filter stack trace döndürmez ve loglara query string/PII yazmaz. |
 | **Ortam & CORS Sıkılaştırması** | `apps/api/src/config/env.validation.ts`, `main.ts` | **GEÇTİ** — En az 32 karakterli ayrı access/refresh secret zorunluluğu, `production` ortamında placeholder secret reddi, wildcard (`*`) CORS yasağı, `trustProxy` varsayılan `false`. |
-| **Veritabanı & KVKK** | `apps/api/prisma/schema.prisma`, `migrations/`, `seed.ts` | **GEÇTİ** — Composite `(product_variant_id, product_id)` FK, `CHECK` kısıtları, `public.mask_phone()` ve `v_customers_masked` view'ı; `seed.ts` içinde `NODE_ENV=production` bloğu ve yalnızca sentetik `9050000xxxxx` verisi. |
+| **Veritabanı, Yedekleme & KVKK** | `apps/api/prisma/*`, `infra/scripts/*`, `docs/backup-and-restore.md` | **GEÇTİ** — Composite `(product_variant_id, product_id)` FK, `CHECK` kısıtları, `public.mask_phone()` ve `v_customers_masked`; atomik şifreli `AES-256-CBC` yedekleme + izole restore tatbikatı; `seed.ts` yalnızca sentetik `9050000xxxxx` verisi. |
 | **CI/CD & Branch Protection** | `.github/workflows/ci.yml`, `.gitleaks.toml`, `.github/CODEOWNERS` | **GEÇTİ** — SHA-256 doğrulamalı Gitleaks taraması, `.env`/yedek dosya koruması, `main` üzerinde `CI Pipeline Gate` + 1 CODEOWNER onayı zorunlu. |
 
 ### Otomatik Statik & Canlı Denetim Betiği

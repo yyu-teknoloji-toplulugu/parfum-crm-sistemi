@@ -83,6 +83,55 @@ function runStaticAudit(): AuditCheckResult[] {
         : `Tespit edilen dosyalar: ${xssHits.join(', ')}`,
   });
 
+  const webStorageHits = scanPattern(
+    webFiles,
+    /\b(localStorage|sessionStorage)\b|document\.cookie/,
+  );
+  results.push({
+    name: 'Token Depolama Guard (apps/web/src içinde localStorage/sessionStorage yasagi)',
+    passed: webStorageHits.length === 0,
+    details:
+      webStorageHits.length === 0
+        ? 'Tarayıcı kalıcı depolama/cookie erişimi yok (yalnızca bellek içi token).'
+        : `Tespit edilen dosyalar: ${webStorageHits.join(', ')}`,
+  });
+
+  const apiClientPath = pathAudit.join(WEB_SRC_DIR, 'lib/api-client.ts');
+  const apiClientContent = fsAudit.existsSync(apiClientPath)
+    ? fsAudit.readFileSync(apiClientPath, 'utf8')
+    : '';
+  const hasSecureApiClient =
+    apiClientContent.includes("credentials: 'include'") &&
+    apiClientContent.includes(".replace(/\\/api$");
+  results.push({
+    name: 'Web API İstemci Guard (credentials: include & /api normalizasyonu)',
+    passed: hasSecureApiClient,
+    details: hasSecureApiClient
+      ? 'HttpOnly cookie gönderimi ve NEXT_PUBLIC_API_URL /api normalizasyonu aktif.'
+      : 'api-client.ts içinde credentials: include veya /api normalizasyonu eksik.',
+  });
+
+  const customersCtrlPath = pathAudit.join(API_SRC_DIR, 'customers/customers.controller.ts');
+  const productsCtrlPath = pathAudit.join(API_SRC_DIR, 'products/products.controller.ts');
+  const customersCtrl = fsAudit.existsSync(customersCtrlPath)
+    ? fsAudit.readFileSync(customersCtrlPath, 'utf8')
+    : '';
+  const productsCtrl = fsAudit.existsSync(productsCtrlPath)
+    ? fsAudit.readFileSync(productsCtrlPath, 'utf8')
+    : '';
+  const hasCrudGuards =
+    customersCtrl.includes('ParseUUIDPipe') &&
+    customersCtrl.includes("@Roles('OWNER')") &&
+    productsCtrl.includes('ParseUUIDPipe') &&
+    productsCtrl.includes("@Roles('OWNER')");
+  results.push({
+    name: 'CRUD Controller Guard (ParseUUIDPipe & OWNER RBAC)',
+    passed: hasCrudGuards,
+    details: hasCrudGuards
+      ? 'Customers ve Products controller uç noktalarında ParseUUIDPipe ve @Roles(OWNER) aktif.'
+      : 'Customers veya Products controller üzerinde eksik ParseUUIDPipe / @Roles(OWNER).',
+  });
+
   const appModulePath = pathAudit.join(API_SRC_DIR, 'app.module.ts');
   const appModuleContent = fsAudit.existsSync(appModulePath)
     ? fsAudit.readFileSync(appModulePath, 'utf8')
@@ -117,11 +166,15 @@ async function runLiveApiAudit(baseUrl: string): Promise<AuditCheckResult[]> {
   const normalizedBase = baseUrl.replace(/\/+$/, '');
   const results: AuditCheckResult[] = [];
 
-  const meRes = await fetch(`${normalizedBase}/auth/me`);
+  const [meRes, customersRes, productsRes] = await Promise.all([
+    fetch(`${normalizedBase}/auth/me`),
+    fetch(`${normalizedBase}/customers`),
+    fetch(`${normalizedBase}/products`),
+  ]);
   results.push({
-    name: 'Canlı API: Token olmadan GET /auth/me -> 401',
-    passed: meRes.status === 401,
-    details: `Dönen HTTP durum kodu: ${meRes.status}`,
+    name: 'Canlı API: Token olmadan korumalı uç noktalar -> 401',
+    passed: meRes.status === 401 && customersRes.status === 401 && productsRes.status === 401,
+    details: `HTTP /auth/me=${meRes.status}, /customers=${customersRes.status}, /products=${productsRes.status}`,
   });
 
   const badLoginRes = await fetch(`${normalizedBase}/auth/login`, {
