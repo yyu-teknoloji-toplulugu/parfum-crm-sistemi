@@ -48,6 +48,20 @@ export type ItemFulfillmentStatus = (typeof ITEM_FULFILLMENT_STATUSES)[number];
 export const PAYMENT_METHODS = ['CASH', 'CARD', 'TRANSFER', 'MIXED'] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
+export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
+  COMPLETED: 'Tamamlandı',
+  MISSING_ITEM: 'Eksik Ürün Var',
+  CANCELLED: 'İptal',
+  REFUNDED: 'İade',
+};
+
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  CASH: 'Nakit',
+  CARD: 'Kart',
+  TRANSFER: 'Havale / EFT',
+  MIXED: 'Karma',
+};
+
 /**
  * Veritabanı `chk_products_code_format` kısıtıyla birebir uyumlu D&P ürün kodu deseni.
  * Örnek geçerli kodlar: A1, C20, TY11, U-C4, U-TY11, U-M5

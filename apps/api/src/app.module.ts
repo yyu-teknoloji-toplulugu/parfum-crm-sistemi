@@ -9,6 +9,7 @@ import { RolesGuard } from './auth/guards/roles.guard';
 import { AppEnv, validateEnv } from './config/env.validation';
 import { CustomersModule } from './customers/customers.module';
 import { HealthController } from './health/health.controller';
+import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProductsModule } from './products/products.module';
 
@@ -33,6 +34,7 @@ import { ProductsModule } from './products/products.module';
     AuthModule,
     CustomersModule,
     ProductsModule,
+    OrdersModule,
   ],
   controllers: [HealthController],
   providers: [
