@@ -2,7 +2,7 @@
 
 > **Durum:** Onaylandı (`v1.1` — Figma aşaması iptal edilerek doğrudan AI destekli kodlamaya geçildi)  
 > **Sorumlu:** Zeynep Gülsoy (`@gulsoyzeynep13-wq` — Frontend & Tasarım Mühendisi)  
-> **İlgili Görev:** `#14` (Tamamlandı) · Uygulama Görevleri: `#19` (`@efsaannn`), `#20` (`@efsaannn`), `#36` (`@gulsoyzeynep13-wq`)  
+> **İlgili Görev:** `#14` (Tamamlandı) · Uygulama Görevleri: `#19` (`@efsaannn`), `#20` (`@efsaannn`), `#37` (`@gulsoyzeynep13-wq`)  
 > **Referans Dokümanlar:** [`docs/architecture-and-stack.md`](./architecture-and-stack.md) · [`docs/crm-database.md`](./crm-database.md) (`#8` İş Kuralları) · [`.antigravityrules`](../.antigravityrules)  
 > **Hedef Uygulama:** `apps/web` (Next.js 15 App Router, Tailwind CSS v4, shadcn/ui) — Kasa Masaüstü (`1280px+`) & Mağaza Tableti (`768px+`)
 
@@ -321,5 +321,5 @@ Bu dokümandaki renk belirteçleri (`@theme`), tipografi ölçeği, `shadcn/ui` 
 | Uygulama Modülü | Sorumlu | Görev | Durum |
 | --- | --- | --- | --- |
 | Tema Tokenları (`globals.css`), Giriş (`/login`) & Korumalı Dashboard Layout | Rabia Taşdemir (`@efsaannn`) | `#19` | `Tamamlandı` |
-| D&P Parfüm Kataloğu (`/products`), Ortak CRM/Rozet Bileşenleri, Sistem Durumları & Tablet Ergonomisi | Zeynep Gülsoy (`@gulsoyzeynep13-wq`) | `#36` | `Aktif (Todo)` |
+| D&P Parfüm Kataloğu (`/products`), Ortak CRM/Rozet Bileşenleri, Sistem Durumları & Tablet Ergonomisi | Zeynep Gülsoy (`@gulsoyzeynep13-wq`) | `#37` | `Aktif (Todo)` |
 | Hızlı Arama (`Cmd/Ctrl+K`), Müşteri Sorgu Tablosu, Zaman Çizelgesi (`/customers`) & Yeni Sipariş (`/orders`) | Rabia Taşdemir (`@efsaannn`) | `#20` | `Aktif (Todo)` |

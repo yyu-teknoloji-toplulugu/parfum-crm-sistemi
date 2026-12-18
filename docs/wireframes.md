@@ -2,7 +2,7 @@
 
 > **Durum:** Onaylandı (`v1.1` — Figma süreci iptal edildi; doğrudan Frontend kodlamaya aktarıldı)  
 > **Sorumlu:** Zeynep Gülsoy (`@gulsoyzeynep13-wq` — Frontend & Tasarım Mühendisi)  
-> **İlgili Görev:** `#15` (Tamamlandı) · Uygulama Görevleri: `#20` (`@efsaannn`), `#36` (`@gulsoyzeynep13-wq`)  
+> **İlgili Görev:** `#15` (Tamamlandı) · Uygulama Görevleri: `#20` (`@efsaannn`), `#37` (`@gulsoyzeynep13-wq`)  
 > **Referans Dokümanlar:** `#14` Tasarım Sistemi (`docs/design-system.md`) · `#8` İş Kuralları & Veritabanı Şeması ([`docs/crm-database.md`](./crm-database.md)) · [`docs/architecture-and-stack.md`](./architecture-and-stack.md) · [`.antigravityrules`](../.antigravityrules)  
 > **Hedef Ekranlar:** Masaüstü Kasa (`1280px+`) & Mağaza İçi Tablet (`768px+`)
 
@@ -317,7 +317,7 @@ B) Müşteri Detay & Zaman Çizelgesi Skeleton
 
 | Ekran / Bileşen Grubu | Sorumlu | Görev | Durum |
 | --- | --- | --- | --- |
-| D&P Parfüm Kataloğu & Kritik Stok (`/products`), Ortak Rozetler (`FragranceBadge`, `StatusBadge`), Boş/Hata/Skeleton Durumları ve Tablet Ergonomisi | Zeynep Gülsoy (`@gulsoyzeynep13-wq`) | `#36` | `Aktif (Todo)` |
+| D&P Parfüm Kataloğu & Kritik Stok (`/products`), Ortak Rozetler (`FragranceBadge`, `StatusBadge`), Boş/Hata/Skeleton Durumları ve Tablet Ergonomisi | Zeynep Gülsoy (`@gulsoyzeynep13-wq`) | `#37` | `Aktif (Todo)` |
 | Ekran 1 (`Cmd/Ctrl+K` Hızlı Arama & Müşteri Tablosu `/customers`), Ekran 2 (Zaman Çizelgesi `/customers/[id]`), Ekran 3 (3 Tıklamada Yeni Sipariş `/orders`) | Rabia Taşdemir (`@efsaannn`) | `#20` | `Aktif (Todo)` |
 
 ---
