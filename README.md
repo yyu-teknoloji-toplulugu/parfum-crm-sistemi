@@ -36,11 +36,11 @@ Sektör standartlarının üzerinde hız, uçtan uca tip güvenliği (`end-to-en
 | Rol | Sorumlu | GitHub | Görev Kapsamı |
 | --- | --- | --- | --- |
 | **Proje Lideri, Siber Güvenlik & QA Tek Yetkilisi** | Barış Someroğlu | `@barissomeroglu10` | Koordinasyon, mimari onay, GitHub yönetimi, PR/CODEOWNER onayları, KVKK/RBAC/SQLi güvenlik ve QA denetimi |
-| **Ürün Sahibi (PO) & İş/Veri Analisti** | Diyar Türlü | *(Bugün katılıyor)* | D&P Perfumum gerçek iş kuralları, koku notası sınıflandırmaları, başlangıç veri/katalog seti ve sorgu senaryoları |
+| **Ürün Sahibi (PO) & İş/Veri Analisti** | Diyar Türlü | `@Diyarturlu` | D&P Perfumum gerçek iş kuralları, koku notası sınıflandırmaları, başlangıç veri/katalog seti ve sorgu senaryoları |
 | **Veritabanı Mimarı** | Serhat Pulat | `@srhatplt0` | PostgreSQL 17 + Prisma şeması, `pg_trgm`/`unaccent` indeksleme, seed scriptleri ve sorgu optimizasyonu |
 | **Backend & API Geliştiricisi** | Veysel Avcı | `@avciveysell` | Argon2id/JWT/RBAC Auth, müşteri/katalog CRUD, atomik sipariş kaydı, gelişmiş arama API ve Swagger sözleşmesi |
-| **Frontend Geliştiricisi** | Rabia Taşdemir | `@efsaannn` | Next.js 15 kasa/yönetim paneli, korumalı oturum, filtrelenebilir sorgulama tabloları, zaman çizelgesi ve sipariş formu |
-| **UI / UX Tasarımcısı** | Zeynep Gülsoy | `@gulsoyzeynep13-wq` | Kasa ergonomisine uygun tasarım sistemi (renk/tipografi/tokenlar) ve tüm ekranların wireframe tasarımları |
+| **Frontend Geliştiricisi (Müşteri & Sipariş Akışları)** | Rabia Taşdemir | `@efsaannn` | Next.js 15 kasa/yönetim paneli, korumalı oturum, filtrelenebilir sorgulama tabloları, zaman çizelgesi ve sipariş formu |
+| **Frontend & Tasarım Mühendisi (UI Engineering)** | Zeynep Gülsoy | `@gulsoyzeynep13-wq` | AI destekli doğrudan Next.js/Tailwind v4 arayüz kodlama; D&P Parfüm Kataloğu ekranı, ortak CRM/rozet bileşenleri, sistem durumları ve tablet/erişilebilirlik ergonomisi |
 | **DevOps, Sunucu & Deployment** | Bulut Sarıtaş | `@bulutsrttt` | Monorepo + Docker Compose kurulumu, GitHub Actions CI/CD, otomatik `pg_dump` yedekleme ve canlı dağıtım |
 
 ---

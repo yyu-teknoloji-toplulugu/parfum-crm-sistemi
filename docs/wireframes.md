@@ -1,8 +1,8 @@
 # D&P Perfumum CRM — Kasa Hızlı Arama, Müşteri Zaman Çizelgesi ve Yeni Sipariş Wireframe'leri
 
-> **Durum:** Taslak v1.0 — İncelemeye Hazır  
-> **Sorumlu:** Zeynep Gülsoy (`@gulsoyzeynep13-wq` — UI / UX Tasarımcısı)  
-> **İlgili Görev:** `#15` (`[UI/UX - Zeynep] Kasa Hızlı Arama, Müşteri Zaman Çizelgesi ve Yeni Sipariş Modalı Wireframe'leri`)  
+> **Durum:** Onaylandı (`v1.1` — Figma süreci iptal edildi; doğrudan Frontend kodlamaya aktarıldı)  
+> **Sorumlu:** Zeynep Gülsoy (`@gulsoyzeynep13-wq` — Frontend & Tasarım Mühendisi)  
+> **İlgili Görev:** `#15` (Tamamlandı) · Uygulama Görevleri: `#20` (`@efsaannn`), `#36` (`@gulsoyzeynep13-wq`)  
 > **Referans Dokümanlar:** `#14` Tasarım Sistemi (`docs/design-system.md`) · `#8` İş Kuralları & Veritabanı Şeması ([`docs/crm-database.md`](./crm-database.md)) · [`docs/architecture-and-stack.md`](./architecture-and-stack.md) · [`.antigravityrules`](../.antigravityrules)  
 > **Hedef Ekranlar:** Masaüstü Kasa (`1280px+`) & Mağaza İçi Tablet (`768px+`)
 
@@ -311,23 +311,18 @@ B) Müşteri Detay & Zaman Çizelgesi Skeleton
 
 ---
 
-## 5. Figma Wireframe & Prototip Bağlantıları (Yer Tutucu Tablo)
+## 5. Uygulama Sorumluluk Dağılımı (Figma İptal Edildi — Doğrudan Kodlama)
 
-> **Not:** Figma üzerinde yüksek sadakatli ekranlar ve tıklanabilir prototipler hazırlandıkça aşağıdaki bağlantılar güncellenerek `#15` ve ilgili Frontend görevlerinin (`@efsaannn`) altına eklenecektir.
+> **Not:** Figma prototipi üretimi iptal edilmiştir; bu dokümandaki ASCII wireframe'ler ve davranış kuralları doğrudan Next.js 15 kodlamasına girdi olarak kullanılır ve geliştirme yükü iki Frontend geliştiricisi arasında çakışmasız şekilde bölünmüştür:
 
-| Ekran / Durum | Boyut / Varyant | Durum | Figma Bağlantısı |
+| Ekran / Bileşen Grubu | Sorumlu | Görev | Durum |
 | --- | --- | --- | --- |
-| Ekran 1 — Kasa Hızlı Sorgu, Filtre Çipleri & `Cmd/Ctrl+K` | Masaüstü (`1440px` / `1280px`) | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_QUICK_SEARCH_DESKTOP]` |
-| Ekran 1 — Kasa Hızlı Sorgu & Filtre Çekmecesi | Tablet (`768px` – `1024px`) | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_QUICK_SEARCH_TABLET]` |
-| Ekran 2 — Müşteri Koku Profili & Sipariş Zaman Çizelgesi | Masaüstü (`1440px` / `1280px`) | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_CUSTOMER_TIMELINE_DESKTOP]` |
-| Ekran 2 — Müşteri Özeti & Zaman Çizelgesi | Tablet (`768px` – `1024px`) | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_CUSTOMER_TIMELINE_TABLET]` |
-| Ekran 3 — 3 Tıklamada Yeni Sipariş Modalı & Hızlı Müşteri | Masaüstü Modal (`760px`) | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_NEW_ORDER_MODAL]` |
-| Ekran 3 — Yeni Sipariş Tam Boy Çekmece + Sticky Kasa Bar | Tablet (`768px` `Sheet`) | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_NEW_ORDER_SHEET]` |
-| Sistem Durumları (Boş Sonuç, Hata `403`/`409`/`500`, Skeleton) | Masaüstü & Tablet | `Wireframe Hazır (Doküman)` | `[FIGMA_WIREFRAME_SYSTEM_STATES]` |
+| D&P Parfüm Kataloğu & Kritik Stok (`/products`), Ortak Rozetler (`FragranceBadge`, `StatusBadge`), Boş/Hata/Skeleton Durumları ve Tablet Ergonomisi | Zeynep Gülsoy (`@gulsoyzeynep13-wq`) | `#36` | `Aktif (Todo)` |
+| Ekran 1 (`Cmd/Ctrl+K` Hızlı Arama & Müşteri Tablosu `/customers`), Ekran 2 (Zaman Çizelgesi `/customers/[id]`), Ekran 3 (3 Tıklamada Yeni Sipariş `/orders`) | Rabia Taşdemir (`@efsaannn`) | `#20` | `Aktif (Todo)` |
 
 ---
 
-## 6. Frontend (`@efsaannn`) & QA/Güvenlik (`@barissomeroglu10`) El Teslim Kontrol Listesi
+## 6. Frontend (`@efsaannn` & `@gulsoyzeynep13-wq`) & QA/Güvenlik (`@barissomeroglu10`) El Teslim Kontrol Listesi
 
 - [ ] **KVKK Maskeleme:** Ekran 1 tablosunda ve Ekran 2 varsayılan açılışında telefonlar maskeli (`905 *** *** 5432`) görünür; açık numara hiçbir loga yazılmaz.
 - [ ] **D&P İş Kuralları:** Arayüzde muadil marka adı alanı yoktur; hacimler yalnızca `50cc` / `100cc`, cinsiyet `Kadın` / `Erkek & Unisex` olarak sunulur.

@@ -43,7 +43,7 @@ Bu projede yer alan ekip üyeleri ve kesin görev sınırları aşağıdaki gibi
 - Barış Someroğlu (@barissomeroglu10 — Proje Lideri & Siber Güvenlik / QA Tek Yetkilisi):
   Topluluk Başkanı ve Yazılım Geliştirme Komitesi Lideridir. Projenin genel koordinasyonundan, mimari onaylardan, GitHub görev yönetiminden ve tüm Pull Request (PR) onaylarından sorumludur. Siber Güvenlik ve Yazılım Testi (QA) alanındaki tek yetkilidir; gerçek müşteri verilerinin KVKK kapsamında korunmasını, yetkilendirme (RBAC/IDOR) güvenliğini, SQL Injection önlemlerini ve uçtan uca testleri denetler.
 
-- Diyar Türlü (Ürün Sahibi / Product Owner & Veri/İş Analisti):
+- Diyar Türlü (@Diyarturlu — Ürün Sahibi / Product Owner & Veri/İş Analisti):
   D&P Perfumum dükkanının sahibi olan ekip arkadaşımızdır. Projenin gerçek iş kurallarını belirler; dükkanda müşterilerin nasıl kategorize edildiğini, koku notalarının ve parfüm kodlarının nasıl sınıflandırıldığını ve satış anında en çok hangi sorgulara ihtiyaç duyulduğunu tanımlayarak Veritabanı ve Backend ekibini yönlendirir.
 
 - Serhat Pulat (@srhatplt0 — Veritabanı Mimarı):
@@ -52,11 +52,11 @@ Bu projede yer alan ekip üyeleri ve kesin görev sınırları aşağıdaki gibi
 - Veysel Avcı (@avciveysell — Backend & API Geliştiricisi):
   Personel kimlik doğrulama ve yetkilendirme sistemini (Argon2id + JWT + RBAC), müşteri ve sipariş oluşturma/güncelleme (CRUD) servislerini ve çoklu filtreleme destekli gelişmiş geçmiş sipariş sorgulama API uç noktalarını geliştirir.
 
-- Rabia Taşdemir (@efsaannn — Frontend Geliştiricisi - Web Panel):
-  Dükkan kasasında ve yönetim bilgisayarında hızlı kullanıma uygun giriş ekranını, gelişmiş filtrelemeli müşteri/sipariş sorgulama tablolarını ve yeni sipariş kayıt arayüzlerini kodlar.
+- Rabia Taşdemir (@efsaannn — Frontend Geliştiricisi - Müşteri & Sipariş Akışları):
+  Dükkan kasasında ve yönetim bilgisayarında hızlı kullanıma uygun giriş ekranını, gelişmiş filtrelemeli müşteri/sipariş sorgulama tablolarını, zaman çizelgesini ve yeni sipariş kayıt arayüzlerini kodlar.
 
-- Zeynep Gülsoy (@gulsoyzeynep13-wq — UI / UX Tasarımcısı):
-  Dükkan personelinin satış anında gözünü yormadan en hızlı şekilde arama ve kayıt yapabileceği sade, yüksek okunabilirlikli yönetim paneli wireframe ve arayüz tasarımlarını hazırlar.
+- Zeynep Gülsoy (@gulsoyzeynep13-wq — Frontend & Tasarım Mühendisi / UI Engineering):
+  Figma süreci yerine Google Antigravity IDE (AI destekli geliştirme) ile doğrudan Next.js 15 + Tailwind CSS v4 + shadcn/ui üzerinde tasarım sistemini koda döker; D&P Parfüm Kataloğu & kritik stok ekranını, ortak CRM/koku rozeti bileşenlerini, boş/hata/skeleton sistem durumlarını ve tablet/erişilebilirlik ergonomisini kodlar.
 
 - Bulut Sarıtaş (@bulutsrttt — DevOps, Sunucu & Deployment Sorumlusu):
   Repository için CI/CD süreçlerini, Docker konteyner yapısını, veritabanının düzenli otomatik yedekleme (backup) mekanizmasını ve canlı ortam dağıtımını yönetir.
@@ -67,7 +67,7 @@ Bu projede yer alan ekip üyeleri ve kesin görev sınırları aşağıdaki gibi
 - Geliştirme Ortamı: Tüm ekip geliştirme süreçlerini Google Antigravity IDE üzerinden yürütür.
 - Merkezi Yönetim: Tüm görevler GitHub Organization (yyu-teknoloji-toplulugu) altındaki merkezi GitHub Projects Master Board panosundan takip edilir.
 - Pano Akışı: Backlog -> Todo -> Üzerinde çalışılanlar -> In Review (PR) -> Done.
-- İş Analizi ve Sözleşme Öncelikli Geliştirme: Önce Diyar Türlü ve Serhat Pulat veri modelini ve gerçek sorgu senaryolarını netleştirir; ardından Veysel Avcı API uç noktalarını ve OpenAPI/Swagger çıktılarını dokümante eder. Rabia Taşdemir bu sözleşmeye göre arayüzü geliştirir.
+- İş Analizi ve Sözleşme Öncelikli Geliştirme: Önce Diyar Türlü ve Serhat Pulat veri modelini ve gerçek sorgu senaryolarını netleştirir; ardından Veysel Avcı API uç noktalarını ve OpenAPI/Swagger çıktılarını dokümante eder. Rabia Taşdemir ve Zeynep Gülsoy bu sözleşmeye ve tasarım sistemi dokümanına göre arayüzü doğrudan kodlar (Figma ara adımı uygulanmaz).
 - Git ve Branch Kuralları:
   1. 'main' branch'ine doğrudan push yapılması kesinlikle yasaktır.
   2. Her geliştirici kendi görevi için 'feat/ozellik-adi' veya 'fix/hata-adi' formatında yeni branch açar.

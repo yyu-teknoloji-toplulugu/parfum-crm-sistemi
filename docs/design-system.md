@@ -1,8 +1,8 @@
 # D&P Perfumum CRM — Tasarım Sistemi ve Sayfa Akışları
 
-> **Durum:** Taslak v1.0 — İncelemeye Hazır  
-> **Sorumlu:** Zeynep Gülsoy (`@gulsoyzeynep13-wq` — UI / UX Tasarımcısı)  
-> **İlgili Görev:** `#14` (`[UI/UX - Zeynep] Parfüm CRM Tasarım Sistemi ve Sayfa Akışları`)  
+> **Durum:** Onaylandı (`v1.1` — Figma aşaması iptal edilerek doğrudan AI destekli kodlamaya geçildi)  
+> **Sorumlu:** Zeynep Gülsoy (`@gulsoyzeynep13-wq` — Frontend & Tasarım Mühendisi)  
+> **İlgili Görev:** `#14` (Tamamlandı) · Uygulama Görevleri: `#19` (`@efsaannn`), `#20` (`@efsaannn`), `#36` (`@gulsoyzeynep13-wq`)  
 > **Referans Dokümanlar:** [`docs/architecture-and-stack.md`](./architecture-and-stack.md) · [`docs/crm-database.md`](./crm-database.md) (`#8` İş Kuralları) · [`.antigravityrules`](../.antigravityrules)  
 > **Hedef Uygulama:** `apps/web` (Next.js 15 App Router, Tailwind CSS v4, shadcn/ui) — Kasa Masaüstü (`1280px+`) & Mağaza Tableti (`768px+`)
 
@@ -312,14 +312,14 @@ Frontend geliştiricisinin (`@efsaannn`) bu tasarım sistemini `apps/web` üzeri
 
 ---
 
-## 7. Figma Tasarım Dosyaları ve Prototip Bağlantıları (Yer Tutucu)
+## 7. AI-Öncelikli Tasarım ve Doğrudan Kodlama Kararı (Figma İptali)
 
-> **Not:** Figma ekranları ve interaktif prototipler hazırlandıkça aşağıdaki bağlantılar güncellenecek ve ilgili GitHub görevlerinin (`#14`, Frontend ekran görevleri) altına yorum olarak paylaşılacaktır.
+> **Ekip Kararı:** Arayüz tasarımları ve prototipler yapay zekâ (Google Antigravity IDE) ile doğrudan `apps/web` (`Next.js 15 + Tailwind CSS v4 + shadcn/ui`) içinde çok daha hızlı ve hatasız üretildiği için **ayrı bir Figma bağlantı/prototip aşaması iptal edilmiştir**.
 
-| Tasarım Artefaktı | Hedef Ekran Boyutu | Durum | Figma Bağlantısı |
+Bu dokümandaki renk belirteçleri (`@theme`), tipografi ölçeği, `shadcn/ui` bileşen eşleşmeleri ve kasa ergonomisi kuralları doğrudan aşağıdaki Frontend görevleri kapsamında kodlanır:
+
+| Uygulama Modülü | Sorumlu | Görev | Durum |
 | --- | --- | --- | --- |
-| Ana Tasarım Sistemi & Renk/Tipografi Kitaplığı | Token & Bileşenler | `Planlandı` | `[FIGMA_LINK_DESIGN_SYSTEM]` |
-| Giriş, Ana Panel & Üst Hızlı Arama Wireframe | Masaüstü (`1440px` / `1280px`) | `Planlandı` | `[FIGMA_LINK_DESKTOP_DASHBOARD]` |
-| Müşteri Kartı, Zaman Çizelgesi & Yeni Sipariş | Masaüstü (`1440px` / `1280px`) | `Planlandı` | `[FIGMA_LINK_DESKTOP_CUSTOMER_ORDER]` |
-| Mağaza İçi Kasa & Tablet Görünümleri | Tablet (`768px` – `1024px`) | `Planlandı` | `[FIGMA_LINK_TABLET_VIEWS]` |
-| Eksik Ürünler, Kritik Stok & `OWNER` Yönetim Ekranları | Masaüstü & Tablet | `Planlandı` | `[FIGMA_LINK_ADMIN_AND_STOCK]` |
+| Tema Tokenları (`globals.css`), Giriş (`/login`) & Korumalı Dashboard Layout | Rabia Taşdemir (`@efsaannn`) | `#19` | `Tamamlandı` |
+| D&P Parfüm Kataloğu (`/products`), Ortak CRM/Rozet Bileşenleri, Sistem Durumları & Tablet Ergonomisi | Zeynep Gülsoy (`@gulsoyzeynep13-wq`) | `#36` | `Aktif (Todo)` |
+| Hızlı Arama (`Cmd/Ctrl+K`), Müşteri Sorgu Tablosu, Zaman Çizelgesi (`/customers`) & Yeni Sipariş (`/orders`) | Rabia Taşdemir (`@efsaannn`) | `#20` | `Aktif (Todo)` |
