@@ -1,23 +1,22 @@
 
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   Users,
   ShoppingBag,
-  Search,
   Menu,
   X,
-  LockKeyhole,
   LogOut,
   UserCircle,
 } from 'lucide-react';
 
 import type { ReactNode } from 'react';
 import { ApiError, authApi, type AuthUser } from '@/lib/api-client';
+import { QuickCustomerSearch } from '@/components/crm/QuickCustomerSearch';
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -31,7 +30,7 @@ export default function DashboardLayout({
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [logoutError, setLogoutError] = useState('');
-  const searchRef = useRef<HTMLInputElement>(null);
+
 
   useEffect(() => {
     let active = true;
@@ -66,22 +65,6 @@ export default function DashboardLayout({
     };
   }, [router]);
 
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
-
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-        searchRef.current?.blur();
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
   async function handleLogout() {
     setLogoutError('');
@@ -160,25 +143,16 @@ export default function DashboardLayout({
             <span className="md:hidden xl:inline">Dashboard</span>
           </Link>
 
-          <div
-            aria-disabled="true"
-            title="Müşteri ekranı sonraki geliştirme aşamasında"
-            className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-400"
-          >
-            <Users size={20} />
-            <span className="md:hidden xl:inline">Müşteriler</span>
-            <LockKeyhole size={13} className="ml-auto hidden xl:block" />
-          </div>
+        <Link
+  href="/customers"
+  onClick={() => setMenuOpen(false)}
+  className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+>
+  <Users size={20} />
+  <span className="md:hidden xl:inline">Müşteriler</span>
+</Link>
 
-          <div
-            aria-disabled="true"
-            title="Sipariş ekranı sonraki geliştirme aşamasında"
-            className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-400"
-          >
-            <ShoppingBag size={20} />
-            <span className="md:hidden xl:inline">Siparişler</span>
-            <LockKeyhole size={13} className="ml-auto hidden xl:block" />
-          </div>
+          <Link href="/orders" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-white transition hover:bg-white/10"><ShoppingBag size={20} /><span className="md:hidden xl:inline">Siparişler</span></Link>
         </nav>
 
         <div className="mt-auto border-t border-white/10 pt-4">
@@ -221,18 +195,7 @@ export default function DashboardLayout({
             <Menu size={22} />
           </button>
 
-          <div className="relative w-full max-w-xl">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-crm-muted"
-            />
-            <input
-              ref={searchRef}
-              type="search"
-              placeholder="Müşteri veya sipariş ara..."
-              aria-label="Hızlı arama"
-              className="h-11 w-full rounded-lg border border-crm-border bg-crm-canvas pl-10 pr-16 text-sm outline-none transition focus:border-crm-focus focus:ring-2 focus:ring-blue-100"
-            /></div>
+          <QuickCustomerSearch />
 
           <div className="hidden whitespace-nowrap text-sm font-medium text-crm-primary sm:block">
             Yönetim Paneli
