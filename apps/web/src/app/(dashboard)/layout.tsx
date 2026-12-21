@@ -3,11 +3,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   Users,
   ShoppingBag,
+  FlaskConical,
   Search,
   Menu,
   X,
@@ -27,6 +28,7 @@ export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
@@ -154,10 +156,28 @@ export default function DashboardLayout({
           <Link
             href="/dashboard"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3 rounded-lg bg-white/10 px-3 py-3 text-sm font-medium hover:bg-white/15"
+            aria-current={pathname === '/dashboard' ? 'page' : undefined}
+            className={`flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crm-focus xl:min-h-11 ${
+              pathname === '/dashboard' ? 'bg-white/15 text-white' : 'text-gray-200'
+            }`}
           >
             <LayoutDashboard size={20} />
             <span className="md:hidden xl:inline">Dashboard</span>
+          </Link>
+
+          <Link
+            href="/products"
+            onClick={() => setMenuOpen(false)}
+            aria-current={pathname?.startsWith('/products') ? 'page' : undefined}
+            title="Parfüm Kataloğu"
+            className={`flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crm-focus xl:min-h-11 ${
+              pathname?.startsWith('/products')
+                ? 'bg-white/15 text-white'
+                : 'text-gray-200'
+            }`}
+          >
+            <FlaskConical size={20} />
+            <span className="md:hidden xl:inline">Parfüm Kataloğu</span>
           </Link>
 
           <div
